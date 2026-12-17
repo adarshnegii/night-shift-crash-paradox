@@ -2,7 +2,7 @@
 
 A worker commits a receipt, then exits before acknowledging the request. The retry should acknowledge the original receipt, not write a second one. Our synthetic SQLite ledger makes that difference inspectable.
 
-**What is verified locally:** The Tirion-built baseline wrote two receipts after replay. The repaired worker preserved one receipt for the same ID, kept a distinct ID with the same payload, rejected conflicting reuse, and recovered unfinished work after an exit before commit. Five Python tests and twelve local Sonar decision tests pass. A separate keyless Omega SDK drill was interrupted with SIGKILL after its checkpoint. A new process resumed without repeating investigation.
+**What is verified locally:** The Tirion-built baseline wrote two receipts after replay. The repaired worker preserved one receipt for the same ID, kept a distinct ID with the same payload, rejected conflicting reuse, and recovered unfinished work after an exit before commit. Five Python tests and twelve local Sonar decision tests pass. A separate keyless Omega SDK drill was interrupted with SIGKILL after its checkpoint. A new process resumed without repeating investigation. The local Omega review also ran the behavior suite and held the exact clean commit because no live Sonar check was configured.
 
 **Not submission-ready:** No live SonarQube verdict, autonomous repair workflow, or six-hour unattended run has been verified. The gate tests use simulated GitHub responses. This fixture models process exit, not sudden power loss or production traffic.
 
@@ -27,11 +27,13 @@ The receipts must contain one investigation and one verification for the same ev
 
 ## Quality decision
 
+Run `node review-workflow.mjs /path/to/existing-private-run-dir` from a clean committed checkout. Set `SONAR_REPO_OWNER`, `SONAR_REPO_NAME`, `SONAR_CHECK_APP_ID`, and `SONAR_CHECK_NAME` only after verifying the app and check name on your Sonar-linked repo. Missing configuration yields HOLD after replay.
+
 The reader uses the public GitHub check-runs API for the exact candidate SHA, the configured trusted Sonar app ID, and the exact check name. Missing, stale, incomplete or failed evidence holds a candidate independently of behavior replay. Passing both checks means **review**, not merge.
 
 ## Development disclosure
 
-Tirion was the primary coding tool. OpenRouter’s free NVIDIA Nemotron route generated the fixture, candidate, regression tests, Omega draft and Sonar-reader draft. ChatGPT Dot and GPT‑6.2 Astra supported research, review, documentation and supplementary corrections/tests. Local results above were independently tested; failed attempts are not reported as successes.
+Tirion was the primary coding tool. OpenRouter’s free NVIDIA Nemotron route generated the fixture, candidate, regression tests, Omega draft and Sonar-reader draft. ChatGPT Dot and GPT‑6.2 Astra supported research, review, documentation and supplementary SDK/API corrections and independent tests. Local results above were independently tested; failed attempts are not reported as successes.
 
 ## Submission checklist
 
