@@ -27,7 +27,7 @@ The receipts must contain one investigation and one verification for the same ev
 
 ## Quality decision
 
-Run `node review-workflow.mjs /path/to/existing-private-run-dir` from a clean committed checkout. Set `SONAR_REPO_OWNER`, `SONAR_REPO_NAME`, `SONAR_CHECK_APP_ID`, and `SONAR_CHECK_NAME` only after verifying the app and check name on your Sonar-linked repo. Missing configuration yields HOLD after replay.
+Run `node review-workflow.mjs` from a clean committed checkout. It allocates a private evidence directory under the operating system's temp location. Set `SONAR_REPO_OWNER`, `SONAR_REPO_NAME`, `SONAR_CHECK_APP_ID`, and `SONAR_CHECK_NAME` only after verifying the app and check name on your Sonar-linked repo. Missing configuration yields HOLD after replay.
 
 The reader uses the public GitHub check-runs API for the exact candidate SHA, the configured trusted Sonar app ID, and the exact check name. Missing, stale, incomplete or failed evidence holds a candidate independently of behavior replay. Passing both checks means **review**, not merge.
 

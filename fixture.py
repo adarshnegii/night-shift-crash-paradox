@@ -1,5 +1,6 @@
 import sys
-import sqlite3
+
+from database import open_receipts
 
 
 def main() -> None:
@@ -11,7 +12,11 @@ def main() -> None:
 
     crash = "--crash" in sys.argv
 
-    conn = sqlite3.connect(db)
+    try:
+        conn = open_receipts(db)
+    except ValueError as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(2) from error
     conn.execute("CREATE TABLE IF NOT EXISTS receipts (job_id TEXT)")
     conn.execute("INSERT INTO receipts (job_id) VALUES (?)", (job_id,))
     conn.commit()

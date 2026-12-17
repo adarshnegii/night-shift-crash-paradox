@@ -1,6 +1,7 @@
 import os
-import sqlite3
 import sys
+
+from database import open_receipts
 
 
 def main() -> None:
@@ -23,7 +24,11 @@ def main() -> None:
         else:
             raise SystemExit(2)
 
-    conn = sqlite3.connect(db)
+    try:
+        conn = open_receipts(db)
+    except ValueError as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(2) from error
     try:
         conn.execute(
             "CREATE TABLE IF NOT EXISTS receipts (job_id TEXT PRIMARY KEY, payload TEXT NOT NULL)"
