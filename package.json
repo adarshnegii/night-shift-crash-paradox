@@ -7,9 +7,10 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "test": "python3 -B -m unittest -v"
+    "test": "python3 -B -m unittest -v && node --test sonar-gate.test.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0"
-  }
+  },
+  "license": "MIT"
 }
