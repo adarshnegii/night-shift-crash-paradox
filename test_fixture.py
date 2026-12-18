@@ -101,6 +101,28 @@ class CandidateTests(unittest.TestCase):
             [("A", "payload"), ("B", "payload")],
         )
 
+    def test_lost_reply_with_intervening_same_payload_job(self):
+        # Each call is a fresh process; query the database after each one.
+        both = [("A", "payload"), ("B", "payload")]
+        cases = (
+            (("A", "payload", "--after"), 75, "", both[:1]),
+            (("B", "payload"), 0, "ACK\n", both),
+            (("A", "payload"), 0, "ACK\n", both),
+            (("A", "different"), 65, "", both),
+            (("B", "payload"), 0, "ACK\n", both),
+        )
+        for args, status, stdout, rows in cases:
+            with self.subTest(args=args):
+                result = self._spawn(*args)
+                self.assertEqual(result.returncode, status)
+                self.assertEqual(result.stdout, stdout)
+                if status:
+                    self.assertNotIn("ACK", result.stderr)
+                self.assertEqual(
+                    query(self.db, "SELECT job_id, payload FROM receipts ORDER BY job_id"),
+                    rows,
+                )
+
     def test_reuse_a_different_payload_exit65_no_ack(self):
         # reuse A with different payload exits 65 without ACK.
         r1 = self._spawn("A", "payload")
