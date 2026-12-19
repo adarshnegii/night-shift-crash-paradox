@@ -4,7 +4,7 @@
 
 A worker saves an order, then crashes before saying it succeeded. When the caller retries, both the broken and repaired workers say `ACK`. Only the database shows the difference: two receipts for order A on the broken worker, one on the repair. A different order B with the same payload still gets its own receipt.
 
-**Start here:** [Morning Report: public summary](#morning-report) · [Try a custom job](#try-a-custom-job) · [Google ADK comparison][adk] · [One-minute judge guide][guide] · [Six-hour case and resource log][run] · [Reproduce the crash and restart][replay] · [Complete evidence kit][kit]
+**Start here:** [Judge Evidence Index](docs/judges/evidence-index.md) · [Morning Report: public summary](#morning-report) · [Try a custom job](#try-a-custom-job) · [Google ADK comparison][adk] · [One-minute judge guide][guide] · [Six-hour case and resource log][run] · [Reproduce the crash and restart][replay] · [Complete evidence kit][kit]
 
 ## Morning Report
 
@@ -21,6 +21,8 @@ The website illustrates the retry with A/B. Use [your own inputs](#try-a-custom-
 ## Terra correction (separate live experiment)
 
 After the qualifying run, Omega sent the exact verifier error, `no such table: receipts`, back to Tirion. Terra Medium's second proposal passed **36 independent behavioral checks**; the third was skipped. [Draft PR #4][terra-pr] preserves the exact worker bytes, and its [later SonarCloud check][terra-check] passed with zero new findings. The worker exits before INSERT in its pre-commit fault; this is not a stronger rollback witness than the original worker. The [no-model judge kit][terra-kit] contains the two proposals, verifier observations and replay instructions. This experiment is not part of the six-hour ledger and is not a merge recommendation.
+
+The [Judge Evidence Index](docs/judges/evidence-index.md) keeps the original six-hour proof separate from the later correction, recovery, strict gate prototype, ADK crossover, real after-INSERT process-kill test and [integrated Omega rehearsal](docs/judges/evidence-index.md#10-integrated-omega-reliability-rehearsal). Each entry links the exact exhibit, reproduction steps and limitations.
 
 ## Verify the result
 
@@ -106,4 +108,4 @@ Tirion was the primary coding tool. ChatGPT Dot and GPT‑6.2 Astra also support
 
 [terra-pr]: https://github.com/adarshnegii/night-shift-crash-paradox/pull/4
 [terra-check]: https://github.com/adarshnegii/night-shift-crash-paradox/runs/155897612633
-[terra-kit]: https://github.com/adarshnegii/night-shift-crash-paradox/tree/evidence/terra-correction/docs/judges/terra-correction
+[terra-kit]: https://github.com/adarshnegii/night-shift-crash-paradox/tree/59e5f2cb810e9092ebb37f5d9dcee99bfdb05382/docs/judges/terra-correction
