@@ -1,0 +1,33 @@
+test_ambiguous_latest_and_duplicate_id (test_gate.StrictGate.test_ambiguous_latest_and_duplicate_id) ... ok
+test_bad_cli_argument_never_reads (test_gate.StrictGate.test_bad_cli_argument_never_reads) ... ok
+test_base_drift_blocks_positive_status_not_quality_review (test_gate.StrictGate.test_base_drift_blocks_positive_status_not_quality_review) ... ok
+test_check_for_other_head (test_gate.StrictGate.test_check_for_other_head) ... ok
+test_conflicting_or_missing_sonar_pr (test_gate.StrictGate.test_conflicting_or_missing_sonar_pr) ... ok
+test_diverged_head_blocks_positive_status_even_if_pr_base_matches (test_gate.StrictGate.test_diverged_head_blocks_positive_status_even_if_pr_base_matches) ... ok
+test_draft_and_behind_are_quality_positive_but_not_mergeable (test_gate.StrictGate.test_draft_and_behind_are_quality_positive_but_not_mergeable) ... ok
+test_duplicate_json_keys_rejected (test_gate.StrictGate.test_duplicate_json_keys_rejected) ... ok
+test_failed_ignored_and_missing_conditions (test_gate.StrictGate.test_failed_ignored_and_missing_conditions) ... ok
+test_later_failure_supersedes_success (test_gate.StrictGate.test_later_failure_supersedes_success) ... ok
+test_later_pending_blocks_older_success (test_gate.StrictGate.test_later_pending_blocks_older_success) ... ok
+test_later_positive_supersedes_failure (test_gate.StrictGate.test_later_positive_supersedes_failure) ... ok
+test_missing (test_gate.StrictGate.test_missing) ... ok
+test_nonconflict_free_unknown_snapshot_does_not_emit_success (test_gate.StrictGate.test_nonconflict_free_unknown_snapshot_does_not_emit_success) ... ok
+test_nonpositive_conclusions (test_gate.StrictGate.test_nonpositive_conclusions) ... ok
+test_positive (test_gate.StrictGate.test_positive) ... ok
+test_read_error_fails_closed (test_gate.StrictGate.test_read_error_fails_closed) ... ok
+test_same_sha_older_check_than_analysis (test_gate.StrictGate.test_same_sha_older_check_than_analysis) ... ok
+test_second_snapshot_different_base_or_analysis_is_hold (test_gate.StrictGate.test_second_snapshot_different_base_or_analysis_is_hold) ... ok
+test_sonar_unknown_or_failed (test_gate.StrictGate.test_sonar_unknown_or_failed) ... ok
+test_stale_observation_window (test_gate.StrictGate.test_stale_observation_window) ... ok
+test_stale_revision_despite_success (test_gate.StrictGate.test_stale_revision_despite_success) ... ok
+test_truncated (test_gate.StrictGate.test_truncated) ... ok
+test_waiting_on_other_required_rules_does_not_deadlock_companion (test_gate.StrictGate.test_waiting_on_other_required_rules_does_not_deadlock_companion) ... ok
+test_wrong_app_and_check_name (test_gate.StrictGate.test_wrong_app_and_check_name) ... ok
+test_wrong_base (test_gate.StrictGate.test_wrong_base) ... ok
+test_wrong_check_project (test_gate.StrictGate.test_wrong_check_project) ... ok
+test_wrong_head (test_gate.StrictGate.test_wrong_head) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.154s
+
+OK

@@ -1,0 +1,23 @@
+{
+  "evidence_type": "sanitized projection of genuine read-only live observation",
+  "observed_at": "2026-12-19T19:06:10.730304Z",
+  "pull_request": 4,
+  "candidate_sha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+  "sonar_app_id": 12526,
+  "github_check_run_id": 155897612633,
+  "github_check_conclusion": "success",
+  "sonar_quality_gate": "OK",
+  "quality_decision": "REVIEW",
+  "pr_draft": true,
+  "pr_reported_base_sha": "871d4451ef4775b6a63f23900852a61828e9e493",
+  "current_base_sha": "0af99b8bc47f15cf38e38cbc8bb8f84255e49b7d",
+  "comparison": {
+    "status": "diverged",
+    "ahead_by": 1,
+    "behind_by": 2
+  },
+  "advisory_status_sequence": ["pending", "failure"],
+  "status_written": false,
+  "merge_authority": false,
+  "remote_mutation": false
+}
