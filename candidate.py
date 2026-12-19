@@ -1,37 +1,28 @@
-import os
 import sys
 
 from database import open_receipts
 
 
-def main() -> None:
+def main() -> int:
     args = sys.argv[1:]
-    if len(args) < 3 or len(args) > 4:
-        raise SystemExit(2)
+    if len(args) not in (3, 4):
+        return 2
+    if len(args) == 4 and args[3] not in ("--before", "--after"):
+        return 2
 
-    db = args[0]
-    job_id = args[1]
-    payload = args[2]
-
-    before = False
-    after = False
-    if len(args) == 4:
-        flag = args[3]
-        if flag == "--before":
-            before = True
-        elif flag == "--after":
-            after = True
-        else:
-            raise SystemExit(2)
+    db, job_id, payload = args[:3]
+    fault = args[3] if len(args) == 4 else None
 
     try:
         conn = open_receipts(db)
-    except ValueError as error:
-        print(str(error), file=sys.stderr)
-        raise SystemExit(2) from error
+    except ValueError:
+        return 2
+
     try:
+        conn.execute("PRAGMA busy_timeout = 30000")
         conn.execute(
-            "CREATE TABLE IF NOT EXISTS receipts (job_id TEXT PRIMARY KEY, payload TEXT NOT NULL)"
+            "CREATE TABLE IF NOT EXISTS receipts "
+            "(job_id TEXT PRIMARY KEY, payload TEXT NOT NULL)"
         )
         conn.commit()
 
@@ -39,27 +30,28 @@ def main() -> None:
         row = conn.execute(
             "SELECT payload FROM receipts WHERE job_id = ?", (job_id,)
         ).fetchone()
-        if row is None:
+
+        if row is not None:
+            conn.rollback()
+            if row[0] != payload:
+                return 65
+        else:
+            if fault == "--before":
+                conn.rollback()
+                return 75
             conn.execute(
                 "INSERT INTO receipts (job_id, payload) VALUES (?, ?)",
                 (job_id, payload),
             )
-            if before:
-                os._exit(75)
             conn.commit()
-        else:
-            conn.rollback()
-            if row[0] == payload:
-                print("ACK")
-                return
-            raise SystemExit(65)
+            if fault == "--after":
+                return 75
     finally:
         conn.close()
 
-    if after:
-        raise SystemExit(75)
     print("ACK")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
