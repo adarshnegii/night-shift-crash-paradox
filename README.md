@@ -10,13 +10,17 @@ A worker saves an order, then crashes before saying it succeeded. When the calle
 
 **Decision: review [the one-file repair][diff]. Do not auto-merge.** In the December 18–19 run, the frozen worker persisted **23,458 receipts for 23,458 synthetic jobs**. The [timestamped case and resource log][run] covers 21,600.689 awake seconds: work finished in all 24 quarter-hour windows, across 4,265 cases and 4,300 resource samples. That time includes pacing. The worker faced 37,328 concurrent retries and refused 8,530 conflicting requests. No model-provider calls were made during this run.
 
-The website illustrates the retry with A/B. Use [your own inputs](#try-a-custom-job) to run the Python workers and inspect the SQLite results. The [ordered sponsor records][chain] separate the earlier rejected proposal, three guided Tirion edits, a coordinator restart exercise and the later exact-candidate Sonar check. The restart exercise ended on `HOLD`; the later passing check does not change that result. This evidence does not establish a single fully autonomous rejected-proposal-to-successful-correction run.
+The website illustrates the retry with A/B. Use [your own inputs](#try-a-custom-job) to run the Python workers and inspect the SQLite results. The [ordered sponsor records][chain] separate the earlier rejected proposal, three guided Tirion edits, a coordinator restart exercise and the later exact-candidate Sonar check. The restart exercise ended on `HOLD`; the later passing check does not change that result. These historical records do not establish a single fully autonomous rejected-proposal-to-successful-correction run; the separate experiment below records a later one.
 
 | Revision | What you can verify |
 |---|---|
 | Original baseline: `8650b69d` | The [main Sonar check][main-gate] passed on this exact revision. It did not test the later worker. |
 | Frozen worker: `d4d2b6c` | The [draft repair][diff], the [candidate's own Sonar check][candidate-gate] and the overnight log refer to this worker. It is not merged into `main`. |
 | Evidence edition: `7efbe86` | The [checksummed kit][kit] adds public verification instructions and timestamped exhibits. It is not the commit that received the candidate check. |
+
+## Terra correction (separate live experiment)
+
+After the qualifying run, Omega sent the exact verifier error, `no such table: receipts`, back to Tirion. Terra Medium's second proposal passed **36 independent behavioral checks**; the third was skipped. [Draft PR #4][terra-pr] preserves the exact worker bytes, and its [later SonarCloud check][terra-check] passed with zero new findings. The worker exits before INSERT in its pre-commit fault; this is not a stronger rollback witness than the original worker. The [no-model judge kit][terra-kit] contains the two proposals, verifier observations and replay instructions. This experiment is not part of the six-hour ledger and is not a merge recommendation.
 
 ## Verify the result
 
@@ -99,3 +103,7 @@ Tirion was the primary coding tool. ChatGPT Dot and GPT‑6.2 Astra also support
 [main-gate]: https://github.com/adarshnegii/night-shift-crash-paradox/runs/154627831219
 [candidate-gate]: https://github.com/adarshnegii/night-shift-crash-paradox/runs/154985070809
 [adk]: https://github.com/adarshnegii/night-shift-crash-paradox/blob/4d880fbeb9f8adbd2c3453835b4e3b664b4d3d8f/docs/validation/google-adk/README.md
+
+[terra-pr]: https://github.com/adarshnegii/night-shift-crash-paradox/pull/4
+[terra-check]: https://github.com/adarshnegii/night-shift-crash-paradox/runs/155897612633
+[terra-kit]: https://github.com/adarshnegii/night-shift-crash-paradox/tree/evidence/terra-correction/docs/judges/terra-correction
