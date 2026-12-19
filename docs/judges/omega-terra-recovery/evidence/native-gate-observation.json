@@ -1,0 +1,79 @@
+{
+  "githubTransport": "read-only official gh session",
+  "queryStartedAt": "2026-12-19T18:55:18.824Z",
+  "queriedAt": "2026-12-19T18:55:19.465Z",
+  "urls": {
+    "checks": "https://api.github.com/repos/adarshnegii/night-shift-crash-paradox/commits/93eec8959b138e0bf636b2d41e2de6e770d1052a/check-runs?per_page=100&filter=all",
+    "prs": "https://sonarcloud.io/api/project_pull_requests/list?project=adarshnegii_night-shift-crash-paradox",
+    "gate": "https://sonarcloud.io/api/qualitygates/project_status?projectKey=adarshnegii_night-shift-crash-paradox&pullRequest=4",
+    "source": "https://api.github.com/repos/adarshnegii/night-shift-crash-paradox/contents/candidate.py?ref=93eec8959b138e0bf636b2d41e2de6e770d1052a"
+  },
+  "expectedAppId": 12526,
+  "expectedHead": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+  "github": {
+    "totalCount": 1,
+    "runs": [
+      {
+        "id": 155897612633,
+        "name": "SonarCloud Code Analysis",
+        "head_sha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-19T18:37:48Z",
+        "completed_at": "2026-12-19T18:38:05Z",
+        "details_url": "https://sonarcloud.io/dashboard?id=adarshnegii_night-shift-crash-paradox&pullRequest=4",
+        "app": {
+          "id": 12526
+        }
+      }
+    ]
+  },
+  "sonar": {
+    "prRevision": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+    "analysisDate": "2026-12-19T18:37:48+0000",
+    "status": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ]
+  },
+  "remoteCandidateSha256": "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd"
+}

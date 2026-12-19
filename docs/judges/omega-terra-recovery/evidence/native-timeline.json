@@ -1,0 +1,126 @@
+{
+  "classification": "Sanitized projection of a separate native Omega post-capture recovery drill; not the historical six-hour run and not in-flight Tirion recovery",
+  "timeline": [
+    {
+      "at": "2026-12-19T18:55:16.155Z",
+      "process": "original",
+      "event": "coordinator:start"
+    },
+    {
+      "at": "2026-12-19T18:55:16.191Z",
+      "process": "original",
+      "event": "omega:checkpoint",
+      "next": [
+        "capture"
+      ]
+    },
+    {
+      "at": "2026-12-19T18:55:16.200Z",
+      "process": "original",
+      "event": "capture:started"
+    },
+    {
+      "at": "2026-12-19T18:55:16.202Z",
+      "process": "original",
+      "event": "capture:completed"
+    },
+    {
+      "at": "2026-12-19T18:55:16.204Z",
+      "process": "original",
+      "event": "omega:checkpoint",
+      "next": [
+        "quality"
+      ]
+    },
+    {
+      "at": "2026-12-19T18:55:16.208864+00:00",
+      "process": "original",
+      "event": "supervisor:SIGKILL"
+    },
+    {
+      "at": "2026-12-19T18:55:16.325429+00:00",
+      "process": "original",
+      "event": "supervisor:signal-exit-confirmed"
+    },
+    {
+      "at": "2026-12-19T18:55:18.804Z",
+      "process": "resumed",
+      "event": "coordinator:resume"
+    },
+    {
+      "at": "2026-12-19T18:55:18.823Z",
+      "process": "resumed",
+      "event": "quality:started"
+    },
+    {
+      "at": "2026-12-19T18:55:19.462Z",
+      "process": "resumed",
+      "event": "live-queries:complete"
+    },
+    {
+      "at": "2026-12-19T18:55:19.467Z",
+      "process": "resumed",
+      "event": "quality:completed"
+    },
+    {
+      "at": "2026-12-19T18:55:19.478Z",
+      "process": "resumed",
+      "event": "omega:checkpoint",
+      "next": [
+        "final"
+      ]
+    },
+    {
+      "at": "2026-12-19T18:55:19.488Z",
+      "process": "resumed",
+      "event": "omega:checkpoint",
+      "next": []
+    },
+    {
+      "at": "2026-12-19T18:55:19.489Z",
+      "process": "resumed",
+      "event": "omega:checkpoint",
+      "next": []
+    },
+    {
+      "at": "2026-12-19T18:55:19.491Z",
+      "process": "resumed",
+      "event": "workflow:review-only"
+    }
+  ],
+  "checkpoint": {
+    "next_steps": [
+      "quality"
+    ],
+    "sha256_commitment": "9ee1210b52070d250c2687834bb708f0a14ce13d185ff49746451433d4aab9c2",
+    "raw_checkpoint_published": false
+  },
+  "process_exit": {
+    "signal": "SIGKILL",
+    "returncode": -9,
+    "distinct_processes": true
+  },
+  "once_only": {
+    "capture": 1,
+    "quality": 1,
+    "previously_verified_worker_invocations": 36,
+    "new_worker_invocations": 0,
+    "new_model_requests": 0,
+    "retained_prior_file_digests": {
+      "saved-proposal.py": "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd",
+      "prior-verification.json": "80e8078fc05274159e546973862207d58ef395b38e1138a6e4bed761cf43f16b",
+      "capture.json": "a14c7eb832da43f394bdd4c13fb6c369312d8188e6a3f70238ed950afaa5face"
+    },
+    "unchanged_hash_inode_mtime_verified_in_native_run": true
+  },
+  "verdict": {
+    "decision": "REVIEW",
+    "reason": "sonar check passed",
+    "matchedSha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+    "checkRunId": 155897612633,
+    "detailsUrl": "https://sonarcloud.io/dashboard?id=adarshnegii_night-shift-crash-paradox&pullRequest=4",
+    "source_sha256": "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd",
+    "authority": "REVIEW only; no merge or publish",
+    "source": "genuine live public GETs"
+  }
+}
