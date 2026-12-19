@@ -1,5 +1,7 @@
 # Crash Paradox
 
+**[Open Crash Paradox](https://adarshnegii.github.io/crash-paradox/)** · [Interactive Morning Report](https://adarshnegii.github.io/crash-paradox/morning-report.html) · [Crash Time Machine](https://adarshnegii.github.io/crash-paradox/crash-time-machine.html)
+
 A worker saves an order, then crashes before saying it succeeded. When the caller retries, both the broken and repaired workers say `ACK`. Only the database shows the difference: two receipts for order A on the broken worker, one on the repair. A different order B with the same payload still gets its own receipt.
 
 **Start here:** [Morning Report: public summary](#morning-report) · [Try a custom job](#try-a-custom-job) · [Google ADK comparison][adk] · [One-minute judge guide][guide] · [Six-hour case and resource log][run] · [Reproduce the crash and restart][replay] · [Complete evidence kit][kit]
@@ -8,7 +10,7 @@ A worker saves an order, then crashes before saying it succeeded. When the calle
 
 **Decision: review [the one-file repair][diff]. Do not auto-merge.** In the December 18–19 run, the frozen worker persisted **23,458 receipts for 23,458 synthetic jobs**. The [timestamped case and resource log][run] covers 21,600.689 awake seconds: work finished in all 24 quarter-hour windows, across 4,265 cases and 4,300 resource samples. That time includes pacing. The worker faced 37,328 concurrent retries and refused 8,530 conflicting requests. No model-provider calls were made during this run.
 
-This is the public text summary; the separate interactive Morning Report is not published. The [ordered sponsor records][chain] separate the earlier rejected proposal, three guided Tirion edits, a coordinator restart exercise and the later exact-candidate Sonar check. The restart exercise ended on `HOLD`; the later passing check does not change that result. This evidence does not establish a single fully autonomous rejected-proposal-to-successful-correction run.
+The website illustrates the retry with A/B. Use [your own inputs](#try-a-custom-job) to run the Python workers and inspect the SQLite results. The [ordered sponsor records][chain] separate the earlier rejected proposal, three guided Tirion edits, a coordinator restart exercise and the later exact-candidate Sonar check. The restart exercise ended on `HOLD`; the later passing check does not change that result. This evidence does not establish a single fully autonomous rejected-proposal-to-successful-correction run.
 
 | Revision | What you can verify |
 |---|---|
