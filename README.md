@@ -2,7 +2,7 @@
 
 A worker saves an order, then crashes before saying it succeeded. When the caller retries, both the broken and repaired workers say `ACK`. Only the database shows the difference: two receipts for order A on the broken worker, one on the repair. A different order B with the same payload still gets its own receipt.
 
-**Start here:** [Morning Report: public summary](#morning-report) · [One-minute judge guide][guide] · [Six-hour case and resource log][run] · [Reproduce the crash and restart][replay] · [Complete evidence kit][kit]
+**Start here:** [Morning Report: public summary](#morning-report) · [Try a custom job](#try-a-custom-job) · [Google ADK comparison][adk] · [One-minute judge guide][guide] · [Six-hour case and resource log][run] · [Reproduce the crash and restart][replay] · [Complete evidence kit][kit]
 
 ## Morning Report
 
@@ -12,7 +12,7 @@ This is the public text summary; the separate interactive Morning Report is not 
 
 | Revision | What you can verify |
 |---|---|
-| Baseline on `main`: `8650b69d` | The [main Sonar check][main-gate] passed on this exact revision. It did not test the later worker. |
+| Original baseline: `8650b69d` | The [main Sonar check][main-gate] passed on this exact revision. It did not test the later worker. |
 | Frozen worker: `d4d2b6c` | The [draft repair][diff], the [candidate's own Sonar check][candidate-gate] and the overnight log refer to this worker. It is not merged into `main`. |
 | Evidence edition: `7efbe86` | The [checksummed kit][kit] adds public verification instructions and timestamped exhibits. It is not the commit that received the candidate check. |
 
@@ -34,6 +34,55 @@ For the behavioral replay, follow [the worker and restart instructions][replay] 
 
 For a fresh gate decision, use [the exact-revision workflow][gate-workflow]. An unavailable or nonmatching check means `HOLD`, even if the behavior passes. `REVIEW` permits human review, never a merge. A process crash on a synthetic SQLite fixture is not a machine power loss or proof of exactly-once effects in other services.
 
+## Try a custom job
+
+The A/B illustration uses fixed examples. To test the real workers, start in the evidence checkout from **Verify the result** above. This test needs only Git and Python with SQLite. Skip the first command if you already created the worker directory.
+
+```sh
+git worktree add --detach ../crash-paradox-worker d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1
+cd ../crash-paradox-worker
+```
+
+Choose two different job IDs (`a` and `b`) and two different payloads (`payload` and `conflict`). The broken worker reserves `--crash` as a flag. Run this in a POSIX shell with Python assertions enabled.
+
+```sh
+python3 -B - <<'PY'
+import os, sqlite3, subprocess, sys, tempfile
+from pathlib import Path
+
+a, b = "order-407 / café", "order-408 / café"
+payload, conflict = '{"item":"किताब","qty":3}', '{"item":"किताब","qty":4}'
+with tempfile.TemporaryDirectory() as tmp:
+    env = dict(os.environ, TMPDIR=tmp)
+    def call(worker, db, *args, status=0):
+        p = subprocess.run([sys.executable, "-B", worker, db, *args],
+                           env=env, capture_output=True, text=True)
+        assert p.returncode == status and not p.stderr, p
+        assert p.stdout.strip() == ("ACK" if status == 0 else ""), p
+    call("fixture.py", "broken.db", a, "--crash", status=75)
+    call("fixture.py", "broken.db", a)
+    call("fixture.py", "broken.db", b)
+    call("candidate.py", "fixed.db", a, payload, "--after", status=75)
+    call("candidate.py", "fixed.db", a, payload)
+    call("candidate.py", "fixed.db", b, payload)
+    call("candidate.py", "fixed.db", a, conflict, status=65)
+    for db, expected in (("broken.db", [(a, 2), (b, 1)]),
+                         ("fixed.db", [(a, 1), (b, 1)])):
+        with sqlite3.connect(Path(tmp) / db) as c:
+            counts = c.execute("SELECT job_id, count(*) FROM receipts GROUP BY job_id").fetchall()
+            assert dict(counts) == dict(expected), counts
+            if db == "fixed.db":
+                assert c.execute("SELECT DISTINCT payload FROM receipts").fetchall() == [(payload,)]
+            print(db, counts)
+PY
+```
+
+Each worker crashes after saving the first receipt and before acknowledging it. Both acknowledge the retry. Look for two rows for the first ID in `broken.db` and one in `fixed.db`. The second ID keeps its own receipt even with identical content. Reusing the first ID with changed content exits with code 65 and leaves the rows unchanged. The test removes the temporary databases when it ends.
+
+## Google ADK comparison
+
+In a [separate experiment with Google ADK 2.12.0][adk], five jobs triggered ten calls. The append-only handler saved ten receipts and Crash Paradox saved five. Google's fix in 2.14.0 prevented the duplicate calls in this example. Crash Paradox protects the SQLite write while allowing the caller to retry.
+
 ## Development disclosure
 
 Tirion was the primary coding tool. ChatGPT Dot and GPT‑6.2 Astra also supported research, independent testing, documentation and supplementary SDK/API changes. The [sponsor history][chain] identifies the guided worker edits; do not infer that every historical code change was made by Tirion. [MIT license](LICENSE).
@@ -47,3 +96,4 @@ Tirion was the primary coding tool. ChatGPT Dot and GPT‑6.2 Astra also support
 [diff]: https://github.com/adarshnegii/night-shift-crash-paradox/pull/1/files
 [main-gate]: https://github.com/adarshnegii/night-shift-crash-paradox/runs/154627831219
 [candidate-gate]: https://github.com/adarshnegii/night-shift-crash-paradox/runs/154985070809
+[adk]: https://github.com/adarshnegii/night-shift-crash-paradox/blob/4d880fbeb9f8adbd2c3453835b4e3b664b4d3d8f/docs/validation/google-adk/README.md
