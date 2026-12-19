@@ -1,0 +1,12 @@
+{
+  "status": "succeeded",
+  "output": {
+    "decision": "REVIEW",
+    "reason": "sonar check passed",
+    "matchedSha": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+    "checkRunId": 154985070809,
+    "detailsUrl": "https://sonarcloud.io/dashboard?id=adarshnegii_night-shift-crash-paradox&pullRequest=1",
+    "sha": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+    "replayPassed": true
+  }
+}

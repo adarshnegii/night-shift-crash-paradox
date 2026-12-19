@@ -1,0 +1,232 @@
+{
+  "schema": "crash-paradox.sponsor-records.v1",
+  "candidate": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+  "source": "Data-minimized projection, not a signature. Unknown timestamps stay null. Ordered groups describe different experiments, not a single autonomous run.",
+  "groups": [
+    {
+      "experiment": "earlier-rejection",
+      "ordered_events": [
+        {
+          "event": "earlier-baseline",
+          "observed_utc": "2026-12-18T05:22:11.121Z",
+          "actor": "omega",
+          "status": "observed",
+          "summary": "Reproduce the duplicate"
+        },
+        {
+          "event": "earlier-proposal",
+          "observed_utc": "2026-12-18T05:22:19.708Z",
+          "actor": "tirion",
+          "status": "observed",
+          "summary": "Receive a proposed repair"
+        },
+        {
+          "event": "earlier-replay",
+          "observed_utc": "2026-12-18T05:22:23.100Z",
+          "actor": "verifier",
+          "status": "rejected",
+          "summary": "Pinned replay failed"
+        },
+        {
+          "event": "earlier-finished",
+          "observed_utc": "2026-12-18T05:22:23.115Z",
+          "actor": "omega",
+          "status": "hold",
+          "summary": "Keep the proposal on hold"
+        }
+      ]
+    },
+    {
+      "experiment": "guided-edits",
+      "ordered_events": [
+        {
+          "event": "edit-argument-count",
+          "observed_utc": null,
+          "actor": "tirion",
+          "status": "observed",
+          "summary": "Require the payload",
+          "candidate_file_sha256": "15f9a84ba0d8be03dd532c000d0047fecad5d469249e6085932b80cfffb8e455",
+          "verification": "Core exit 0; 7/7 seeded replays passed; 3 CLI checks remained failing."
+        },
+        {
+          "event": "edit-fault-position",
+          "observed_utc": null,
+          "actor": "tirion",
+          "status": "observed",
+          "summary": "Parse the optional fault in its own slot",
+          "candidate_file_sha256": "1539117bc26731dada99beb72d83b281b01b453f12317661fc6d036ec554498e",
+          "verification": "Core exit 0; 7/7 seeded replays passed; 1 CLI checks remained failing."
+        },
+        {
+          "event": "edit-conflict-ack",
+          "observed_utc": null,
+          "actor": "tirion",
+          "status": "passed",
+          "summary": "Suppress acknowledgements on conflict",
+          "candidate_file_sha256": "3ef174f80d0e120e6f024f3fb73ce391b8bc706569cdc0e6a1bd9fec4fd616dc",
+          "verification": "Core exit 0; 7/7 seeded replays passed; 0 CLI checks remained failing."
+        }
+      ]
+    },
+    {
+      "experiment": "integrated-recovery",
+      "ordered_events": [
+        {
+          "event": "integrated-start",
+          "observed_utc": "2026-12-18T07:43:44.226Z",
+          "actor": "omega",
+          "status": "observed",
+          "summary": "Start integrated recovery drill"
+        },
+        {
+          "event": "integrated-baseline",
+          "observed_utc": "2026-12-18T07:43:44.421Z",
+          "actor": "omega",
+          "status": "observed",
+          "summary": "Reproduce commit, lost reply and retry"
+        },
+        {
+          "event": "integrated-admitted",
+          "observed_utc": "2026-12-18T07:43:44.452Z",
+          "actor": "omega",
+          "status": "observed",
+          "summary": "Admit the guided Tirion proposal"
+        },
+        {
+          "event": "integrated-checkpoint",
+          "observed_utc": null,
+          "actor": "omega",
+          "status": "checkpointed",
+          "summary": "Save the verification frontier"
+        },
+        {
+          "event": "integrated-sigkill",
+          "observed_utc": null,
+          "actor": "omega",
+          "status": "observed",
+          "summary": "Terminate the coordinator with SIGKILL"
+        },
+        {
+          "event": "integrated-resumed",
+          "observed_utc": "2026-12-18T07:43:46.320Z",
+          "actor": "omega",
+          "status": "resumed",
+          "summary": "Resume at verification"
+        },
+        {
+          "event": "integrated-verified",
+          "observed_utc": "2026-12-18T07:43:51.437Z",
+          "actor": "verifier",
+          "status": "passed",
+          "summary": "Verify persisted effects on the exact candidate"
+        },
+        {
+          "event": "integrated-http-hold",
+          "observed_utc": "2026-12-18T07:43:52.041Z",
+          "actor": "sonarqube",
+          "status": "hold",
+          "summary": "Hold: gate lookup could not be processed"
+        },
+        {
+          "event": "integrated-finished",
+          "observed_utc": "2026-12-18T07:43:52.054Z",
+          "actor": "omega",
+          "status": "hold",
+          "summary": "Close this drill on HOLD"
+        }
+      ]
+    },
+    {
+      "experiment": "separate-sonar",
+      "ordered_events": [
+        {
+          "event": "pr-sonar-recorded",
+          "observed_utc": "2026-12-18T07:45:05Z",
+          "actor": "sonarqube",
+          "status": "passed",
+          "summary": "Exact draft PR check passed"
+        }
+      ]
+    },
+    {
+      "experiment": "first-entry",
+      "ordered_events": [
+        {
+          "event": "entry-start",
+          "observed_utc": "2026-12-18T07:46:48.502Z",
+          "actor": "runner",
+          "status": "observed",
+          "summary": "Start first unattended attempt"
+        },
+        {
+          "event": "entry-resource-stop",
+          "observed_utc": "2026-12-18T07:54:19.516Z",
+          "actor": "runner",
+          "status": "incomplete",
+          "summary": "Resource guard stopped the attempt"
+        }
+      ]
+    },
+    {
+      "experiment": "verified-entry",
+      "ordered_events": [
+        {
+          "event": "verified-entry-sonar-start",
+          "observed_utc": "2026-12-18T18:23:33.753Z",
+          "actor": "sonarqube",
+          "status": "passed",
+          "summary": "Exact-candidate Sonar result observed before the shift"
+        },
+        {
+          "event": "verified-entry-started",
+          "observed_utc": "2026-12-18T18:23:38.396Z",
+          "actor": "runner",
+          "status": "observed",
+          "summary": "Independent entry started"
+        },
+        {
+          "event": "verified-entry-sonar-finish",
+          "observed_utc": "2026-12-19T00:23:39.696Z",
+          "actor": "sonarqube",
+          "status": "passed",
+          "summary": "Exact-candidate Sonar result rechecked at the end"
+        },
+        {
+          "event": "verified-entry-finished",
+          "observed_utc": "2026-12-19T00:23:39.759Z",
+          "actor": "runner",
+          "status": "passed",
+          "summary": "Six-hour terminal evidence reconciled"
+        },
+        {
+          "event": "verified-entry-exact-gate",
+          "observed_utc": "2026-12-19T00:25:56.426Z",
+          "actor": "verifier",
+          "status": "passed",
+          "summary": "Exact-candidate recheck allows human review"
+        }
+      ]
+    }
+  ],
+  "integrated_recovery": {
+    "coordinator_signal": "SIGKILL",
+    "return_code": -9,
+    "saved_next_steps": [
+      "verify"
+    ],
+    "repair_event_count": 1,
+    "verification_event_count": 1,
+    "terminal_decision_of_that_experiment": "HOLD",
+    "repair_receipt_tool_successes": 3,
+    "sha256": {
+      "restart_proof": "d640768bd5ce31cc7e4b8f2c2d040418540a2cb0a52d8f1588fb8a330c3a9906",
+      "repair_receipt": "49f9a20581764e876be27a8fb6da3604dd5790f57fc00cfd6010ab4e9f9d8d79",
+      "integrated_ledger": "f5c4a4baf2184fcb2547e1cd5abda3e52e02bbee4552d4422b47ac5b9927965b"
+    }
+  },
+  "postflight": {
+    "historical_github_check_id": 154985070809,
+    "review_at": "2026-12-19T00:25:56.426Z",
+    "source": "Standalone exact-commit Sonar check and independent earlier recovery-plus-behavior proof were combined for a human review handoff. The alternate Omega postflight wrapper did not bind the replay and returned HOLD. This is not an automatic merge."
+  }
+}

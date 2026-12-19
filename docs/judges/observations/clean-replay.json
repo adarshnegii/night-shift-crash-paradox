@@ -1,0 +1,110 @@
+{
+  "schema": "omega-cloud-independent-proof/v1",
+  "scope": "Public keyless restart and independent verified-tree prototype only; not qualification, a new repair, production or integrated sponsor execution.",
+  "candidate": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+  "candidateSha256": "3ef174f80d0e120e6f024f3fb73ce391b8bc706569cdc0e6a1bd9fec4fd616dc",
+  "omegaCore": "1.5.0",
+  "node": "v24.24.0",
+  "exportChecks": {
+    "runVerifiedTaskTree": true,
+    "approvalStep": true,
+    "makeVerifiedHandoff": true,
+    "createOmega": true,
+    "FileOmegaDurableTaskJournalStore": true,
+    "workflowRunStoreToolJournal": true,
+    "AgentWorkflowRunner": true,
+    "createWorkflowCheckpointer": true,
+    "toolStep": true
+  },
+  "corrected": {
+    "verified": true,
+    "attempts": [
+      {
+        "worker": "baseline",
+        "A": 2,
+        "B": 1,
+        "exits": [
+          75,
+          0,
+          0
+        ],
+        "acks": [
+          false,
+          true,
+          true
+        ],
+        "verdict": "fail"
+      },
+      {
+        "worker": "candidate",
+        "A": 1,
+        "B": 1,
+        "exits": [
+          75,
+          0,
+          0
+        ],
+        "acks": [
+          false,
+          true,
+          true
+        ],
+        "verdict": "pass"
+      }
+    ],
+    "previousFailureReachedNextAttempt": true
+  },
+  "negative": {
+    "verified": false,
+    "attempts": [
+      {
+        "worker": "baseline",
+        "A": 2,
+        "B": 1,
+        "exits": [
+          75,
+          0,
+          0
+        ],
+        "acks": [
+          false,
+          true,
+          true
+        ],
+        "verdict": "fail"
+      },
+      {
+        "worker": "baseline",
+        "A": 2,
+        "B": 1,
+        "exits": [
+          75,
+          0,
+          0
+        ],
+        "acks": [
+          false,
+          true,
+          true
+        ],
+        "verdict": "fail"
+      }
+    ],
+    "previousFailureReachedNextAttempt": true
+  },
+  "recovery": {
+    "kill": "SIGKILL",
+    "savedFrontier": [
+      "verify"
+    ],
+    "resumeStatus": "succeeded",
+    "effectsBefore": [
+      "investigate"
+    ],
+    "effectsAfter": [
+      "investigate",
+      "verify"
+    ],
+    "sameEvidenceId": true
+  }
+}

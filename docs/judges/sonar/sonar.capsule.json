@@ -1,0 +1,58 @@
+{
+  "gitHub": {
+    "appId": 12526,
+    "byteCount": 1653,
+    "changedFile": "candidate.py",
+    "checkId": 154985070809,
+    "checkUrl": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/154985070809",
+    "completedAt": "2026-12-18T07:45:05Z",
+    "conclusion": "success",
+    "draft": true,
+    "name": "SonarCloud Code Analysis",
+    "startedAt": "2026-12-18T07:44:43Z",
+    "status": "completed"
+  },
+  "interpretation": "PR_GATE_SUPPORTS_HUMAN_REVIEW_ONLY",
+  "limitations": {
+    "behaviorVerifiedByCapsule": false,
+    "mainGateVerified": false,
+    "qualifyingRunVerified": false,
+    "releaseApproval": false
+  },
+  "observedAt": "2026-12-18T10:32:14Z",
+  "schema": "crash-paradox.sponsor-capsule.v1",
+  "scope": {
+    "base": "main",
+    "baseSha": "8650b69d871ec8bde549ead5fcc1d6072d218279",
+    "candidateSha": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+    "candidateSha256": "3ef174f80d0e120e6f024f3fb73ce391b8bc706569cdc0e6a1bd9fec4fd616dc",
+    "projectKey": "adarshnegii_night-shift-crash-paradox",
+    "pullRequest": 1,
+    "pullRequestUrl": "https://github.com/adarshnegii/night-shift-crash-paradox/pull/1",
+    "repository": "https://github.com/adarshnegii/night-shift-crash-paradox"
+  },
+  "sonar": {
+    "action": "NO_SONAR_REPAIR_REQUEST",
+    "analysisAt": "2026-12-18T07:44:43Z",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=adarshnegii_night-shift-crash-paradox&pullRequest=1",
+    "openIssueCount": 0,
+    "qualityGate": "OK",
+    "result": "NO_OPEN_FINDINGS"
+  },
+  "sources": {
+    "analysis": "https://sonarcloud.io/api/project_pull_requests/list?project=adarshnegii_night-shift-crash-paradox",
+    "candidateSource": "https://api.github.com/repos/adarshnegii/night-shift-crash-paradox/contents/candidate.py?ref=d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+    "gate": "https://sonarcloud.io/api/qualitygates/project_status?projectKey=adarshnegii_night-shift-crash-paradox&pullRequest=1",
+    "gitHubCheck": "https://api.github.com/repos/adarshnegii/night-shift-crash-paradox/check-runs/154985070809",
+    "gitHubCommit": "https://api.github.com/repos/adarshnegii/night-shift-crash-paradox/commits/d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+    "gitHubPR": "https://api.github.com/repos/adarshnegii/night-shift-crash-paradox/pulls/1"
+  },
+  "tirion": {
+    "nativeVortexVerified": false,
+    "officialVersion": "0.5.0.983",
+    "publicStatement": "https://github.com/adarshnegii/night-shift-crash-paradox/pull/1",
+    "rawReceiptExported": false,
+    "receiptMode": "guided-edits-project-reported",
+    "releaseUrl": "https://github.com/tirioncode/tirion/releases/tag/v0.5.0.983"
+  }
+}

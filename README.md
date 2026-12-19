@@ -1,44 +1,54 @@
 # Crash Paradox
+**A worker crashes after saving an order. Will a retry save it twice?**
 
-A worker commits a receipt, then exits before acknowledging the request. The retry should acknowledge the original receipt, not write a second one. Our synthetic SQLite ledger makes that difference inspectable.
+| What the caller sees | What SQLite records: broken worker | Frozen repair |
+|---|---:|---:|
+| A commits and exits without an ACK. The retry returns ACK. | 2 receipts for A | **1** receipt for A |
+| A different request B returns ACK. | 1 receipt for B | **1** receipt for B |
 
-**What is verified locally:** The Tirion-built baseline wrote two receipts after replay. The repaired worker preserved one receipt for the same ID, kept a distinct ID with the same payload, rejected conflicting reuse, and recovered unfinished work after an exit before commit. Five Python tests and twelve local Sonar decision tests pass. A separate keyless Omega SDK drill was interrupted with SIGKILL after its checkpoint. A new process resumed without repeating investigation. The local Omega review also ran the behavior suite and held the exact clean commit because no live Sonar check was configured.
+**Developer decision: review the [one-file repair](https://github.com/adarshnegii/night-shift-crash-paradox/pull/1/files).** The overnight verifier observed 23,458 receipts for 23,458 synthetic jobs. A trusted Sonar check passed for the same worker revision. Neither fact is authorization to merge.
 
-**Not submission-ready:** No live SonarQube verdict, autonomous repair workflow, or six-hour unattended run has been verified. The gate tests use simulated GitHub responses. This fixture models process exit, not sudden power loss or production traffic.
+**Start here:** [one-minute judge brief](docs/judges/JUDGE-BRIEF.md) · [timestamped run log](runs/2026-12-18/README.md) · [sponsor event history](docs/judges/sponsor-chain.json) · [architecture](docs/judges/ARCHITECTURE.md) · [SonarCloud PR](https://sonarcloud.io/dashboard?id=adarshnegii_night-shift-crash-paradox&pullRequest=1)
 
-## Run the local checks
+### 1. Verify the overnight evidence
 
-Requires Node.js 22.18+ and Python 3. No Docker, provider key, or database server is needed for these checks.
+Clone the evidence branch, not the default branch. The commands below assume a POSIX shell on Linux; Git, Python 3.11+ with SQLite and `sha256sum` are enough for this first part. Once downloaded, no network, account or paid service is needed.
 
 ```sh
-npm ci --ignore-scripts
+git clone --branch evidence/verified-night-shift https://github.com/adarshnegii/night-shift-crash-paradox.git crash-paradox-evidence
+cd crash-paradox-evidence
+sha256sum --check EVIDENCE-SHA256SUMS
+python3 -B runs/2026-12-18/verify.py
+```
+
+Expected: 4,265 verified cases, 4,300 guard observations, nonempty work in all 24 quarter-hour windows. The checksums detect changes to the distributed exhibits; they do **not** certify the author or authenticate an undisclosed raw log.
+
+### 2. Reproduce the failure, repair and restart
+
+From that same evidence checkout, create a **second working directory** at the immutable worker revision. Its parent has the broken fixture; the candidate preserves it alongside the repair. Keep the evidence branch separate: its documentation commit is **not** the SHA of the passing candidate check.
+
+```sh
+git worktree add --detach ../crash-paradox-worker d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1
+cd ../crash-paradox-worker
+npm ci --ignore-scripts --no-fund --no-audit
 npm test
+node ../crash-paradox-evidence/docs/judges/companion/probe.mjs
 ```
 
-To run the deterministic checkpoint drill from two terminals, create a fresh private temporary directory and use its path in both commands:
+Use Node.js 22.18+ and npm; the initial lockfile install uses the public registry. No API key, Docker or production database. Leave normal Python assertions enabled. Five Python tests inspect real worker behavior; twelve Node tests check the decision logic using simulated GitHub responses. The independent observer reads SQLite rows, rejects the deliberately unchanged baseline after a second attempt, kills **only its own disposable coordinator** after a checkpoint, and resumes. Its selection between the two existing workers is scripted, not a new Tirion session.
+
+### 3. Inspect the exact Sonar check
+
+From the frozen worker checkout above, run the stock, read-only workflow:
 
 ```sh
-node omega-drill.mjs start /path/to/private-run-directory
-# After CHECKPOINT_READY, stop only that disposable process.
-node omega-drill.mjs resume /path/to/private-run-directory
+SONAR_REPO_OWNER=adarshnegii SONAR_REPO_NAME=night-shift-crash-paradox SONAR_CHECK_APP_ID=12526 SONAR_CHECK_NAME='SonarCloud Code Analysis' node review-workflow.mjs
 ```
 
-The receipts must contain one investigation and one verification for the same evidence ID. An unfinished step may rerun; this is not a guarantee that external side effects happen exactly once. The separate operation of killing the coordinator is not part of the unattended-run evidence.
+Read `output.decision`, not just workflow status. A recorded [REVIEW](docs/judges/observations/live-clean-review.json) bound successful replay to [check 154985070809](https://github.com/adarshnegii/night-shift-crash-paradox/runs/154985070809). An unavailable endpoint, failed replay, or missing matching successful check warrants HOLD. The historical snapshot cannot replace the live result. See the [offline cross-check](docs/judges/JUDGE-BRIEF.md#cross-check-the-sponsor-snapshot).
 
-## Quality decision
+### What these results establish
 
-Run `node review-workflow.mjs` from a clean committed checkout. It allocates a private evidence directory under the operating system's temp location. Set `SONAR_REPO_OWNER`, `SONAR_REPO_NAME`, `SONAR_CHECK_APP_ID`, and `SONAR_CHECK_NAME` only after verifying the app and check name on your Sonar-linked repo. Missing configuration yields HOLD after replay.
+Tirion produced guided edits to the worker. Omega coordinated verification and saved the recovery frontier. SonarQube supplied the draft-PR quality check; it does not establish runtime behavior. The six-hour run used the existing frozen worker and **made zero model-provider calls**. Earlier guided repair, integrated restart ending on HOLD, subsequent check and completed shift are distinct observations. No end-to-end autonomous corrective edit is established by this packet. This is evidence for one SQLite fixture, not a guarantee about other services, external payments or sudden machine power loss.
 
-The reader uses the public GitHub check-runs API for the exact candidate SHA, the configured trusted Sonar app ID, and the exact check name. Missing, stale, incomplete or failed evidence holds a candidate independently of behavior replay. Passing both checks means **review**, not merge.
-
-## Development disclosure
-
-Tirion was the primary coding tool. OpenRouter’s free NVIDIA Nemotron route generated the fixture, candidate, regression tests, Omega draft and Sonar-reader draft. ChatGPT Dot and GPT‑6.2 Astra supported research, review, documentation and supplementary SDK/API corrections and independent tests. Local results above were independently tested; failed attempts are not reported as successes.
-
-## Submission checklist
-
-- [ ] Publish only this licensed entry repository with no credentials.
-- [ ] Bring the unchanged SonarQube gate to a passing state on main and link the project.
-- [ ] Save six consecutive unattended hours of meaningful work, with a genuine timestamped log.
-- [ ] Record a separate restart, a demo of at most three minutes and the actual morning report.
-- [ ] Complete sponsor feedback and obtain Adarsh’s approval before submitting.
+Tirion was the primary coding tool; ChatGPT Dot and GPT‑6.2 Astra assisted with research, independent tests, documentation and supplementary SDK/API work. [MIT license](LICENSE).
