@@ -1,0 +1,1577 @@
+{
+  "kind": "actual local SIGKILL after executed INSERT, before COMMIT; separate historical qualification unaffected",
+  "started_utc": "2026-12-19T19:16:15.280686+00:00",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "pins": {
+    "frozen": [
+      "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+      "3ef174f80d0e120e6f024f3fb73ce391b8bc706569cdc0e6a1bd9fec4fd616dc"
+    ],
+    "terra": [
+      "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+      "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd"
+    ]
+  },
+  "database_helper_sha256": "1866a33df0291fe42fe716b1c1ea6e9348ddeec066c88e8890e015e45f9b8eb3",
+  "trials": [
+    {
+      "lane": "frozen",
+      "trial": 0,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:15.710131+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:15.710906+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:15.710927+00:00",
+        "reaped_at": "2026-12-19T19:16:15.712566+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:15.712997+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "terra",
+      "trial": 0,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:16.307684+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:16.308615+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:16.308638+00:00",
+        "reaped_at": "2026-12-19T19:16:16.309778+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:16.310004+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "terra",
+      "trial": 1,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:16.926058+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:16.926834+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:16.926856+00:00",
+        "reaped_at": "2026-12-19T19:16:16.928590+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:16.928901+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "frozen",
+      "trial": 1,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:17.478782+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:17.480988+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:17.481012+00:00",
+        "reaped_at": "2026-12-19T19:16:17.484428+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:17.485422+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "frozen",
+      "trial": 2,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:18.093229+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:18.093961+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:18.093980+00:00",
+        "reaped_at": "2026-12-19T19:16:18.095170+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:18.095453+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "terra",
+      "trial": 2,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:18.705828+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:18.707813+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:18.707832+00:00",
+        "reaped_at": "2026-12-19T19:16:18.711677+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:18.711996+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "terra",
+      "trial": 3,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:19.307322+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:19.308540+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:19.308566+00:00",
+        "reaped_at": "2026-12-19T19:16:19.310031+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:19.310240+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "frozen",
+      "trial": 3,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:19.797650+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:19.798313+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:19.798331+00:00",
+        "reaped_at": "2026-12-19T19:16:19.801745+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:19.802042+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "frozen",
+      "trial": 4,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:20.249916+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:20.250632+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:20.250654+00:00",
+        "reaped_at": "2026-12-19T19:16:20.251914+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:20.252315+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "terra",
+      "trial": 4,
+      "fault": {
+        "writer_witness": {
+          "at": "2026-12-19T19:16:20.581911+00:00",
+          "insert_rowcount": 1,
+          "writer_in_transaction": true,
+          "writer_rows": [
+            [
+              "A",
+              "correct"
+            ]
+          ],
+          "barrier": "after real sqlite3 execute returned, before the worker regained control"
+        },
+        "independent_rows_during_pause": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "during_pause_at": "2026-12-19T19:16:20.582736+00:00",
+        "signal": "SIGKILL",
+        "signal_at": "2026-12-19T19:16:20.582754+00:00",
+        "reaped_at": "2026-12-19T19:16:20.583967+00:00",
+        "returncode": -9,
+        "worker_ack_seen": false,
+        "independent_rows_after_kill": [
+          [
+            "control",
+            "keep"
+          ]
+        ],
+        "after_kill_at": "2026-12-19T19:16:20.584217+00:00",
+        "integrity_after_kill": [
+          "ok"
+        ]
+      },
+      "simultaneous_identical_retries": [
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_identical": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "simultaneous_mixed_retries": [
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-A",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-B",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        },
+        {
+          "payload": "correct",
+          "exit": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true
+        },
+        {
+          "payload": "conflict-C",
+          "exit": 65,
+          "stdout": "",
+          "stderr_empty": true
+        }
+      ],
+      "rows_after_mixed": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "distinct": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "final_rows": [
+        [
+          "A",
+          "correct"
+        ],
+        [
+          "B",
+          "distinct"
+        ],
+        [
+          "control",
+          "keep"
+        ]
+      ],
+      "final_integrity": [
+        "ok"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "lane": "frozen",
+      "disarmed_adapter": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "rows": [
+        [
+          "A",
+          "correct"
+        ]
+      ],
+      "integrity": [
+        "ok"
+      ]
+    },
+    {
+      "lane": "terra",
+      "disarmed_adapter": {
+        "exit": 0,
+        "stdout": "ACK\n",
+        "stderr_empty": true
+      },
+      "rows": [
+        [
+          "A",
+          "correct"
+        ]
+      ],
+      "integrity": [
+        "ok"
+      ]
+    }
+  ],
+  "finished_utc": "2026-12-19T19:16:20.826670+00:00"
+}
