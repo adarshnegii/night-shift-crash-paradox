@@ -1,5 +1,7 @@
-# Tirion repaired it. Omega rejected it.
+Tirion repaired it. Omega rejected it.
 Tirion tried again.
+======================================
+
 **Separate live experiment. Not the six-hour qualifying run.**
 
 | Step | What was recorded |
