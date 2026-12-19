@@ -1,0 +1,77 @@
+{
+  "result": "PASS",
+  "reports": [
+    {
+      "adk": "2.12.0",
+      "trials": 18,
+      "worker_fault_invocations": 12,
+      "measurement": {
+        "scope": "one release process; peak RSS includes ADK import; all trials and controls",
+        "main_process_peak_rss_kib": 95256,
+        "measurement_phase_elapsed_seconds": 10.312987
+      },
+      "totals": [
+        {
+          "sink": "append",
+          "logical_jobs": 5,
+          "callback_calls": 10,
+          "persisted_receipts": 10,
+          "duplicate_receipts": 5,
+          "trial_wall_median_ms": 202.53
+        },
+        {
+          "sink": "frozen",
+          "logical_jobs": 5,
+          "callback_calls": 10,
+          "persisted_receipts": 5,
+          "duplicate_receipts": 0,
+          "trial_wall_median_ms": 501.4
+        },
+        {
+          "sink": "terra",
+          "logical_jobs": 5,
+          "callback_calls": 10,
+          "persisted_receipts": 5,
+          "duplicate_receipts": 0,
+          "trial_wall_median_ms": 506.88
+        }
+      ]
+    },
+    {
+      "adk": "2.14.0",
+      "trials": 18,
+      "worker_fault_invocations": 12,
+      "measurement": {
+        "scope": "one release process; peak RSS includes ADK import; all trials and controls",
+        "main_process_peak_rss_kib": 96516,
+        "measurement_phase_elapsed_seconds": 7.29102
+      },
+      "totals": [
+        {
+          "sink": "append",
+          "logical_jobs": 5,
+          "callback_calls": 5,
+          "persisted_receipts": 5,
+          "duplicate_receipts": 0,
+          "trial_wall_median_ms": 205.99
+        },
+        {
+          "sink": "frozen",
+          "logical_jobs": 5,
+          "callback_calls": 5,
+          "persisted_receipts": 5,
+          "duplicate_receipts": 0,
+          "trial_wall_median_ms": 354.12
+        },
+        {
+          "sink": "terra",
+          "logical_jobs": 5,
+          "callback_calls": 5,
+          "persisted_receipts": 5,
+          "duplicate_receipts": 0,
+          "trial_wall_median_ms": 363.56
+        }
+      ]
+    }
+  ]
+}

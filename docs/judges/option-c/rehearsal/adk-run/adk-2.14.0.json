@@ -1,0 +1,525 @@
+{
+  "schema": 2,
+  "candidates": {
+    "frozen": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+    "terra": "93eec8959b138e0bf636b2d41e2de6e770d1052a"
+  },
+  "worker_sha256": {
+    "frozen": {
+      "candidate.py": "3ef174f80d0e120e6f024f3fb73ce391b8bc706569cdc0e6a1bd9fec4fd616dc",
+      "database.py": "1866a33df0291fe42fe716b1c1ea6e9348ddeec066c88e8890e015e45f9b8eb3"
+    },
+    "terra": {
+      "candidate.py": "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd",
+      "database.py": "1866a33df0291fe42fe716b1c1ea6e9348ddeec066c88e8890e015e45f9b8eb3"
+    }
+  },
+  "adk": "2.14.0",
+  "python": "3.12.16",
+  "started_utc": "2026-12-19T20:27:54.067096+00:00",
+  "trial_order": "three-way cyclic sink rotation by repetition, 0 is no-fault",
+  "trials": [
+    {
+      "sink": "append",
+      "retry": false,
+      "trial": 0,
+      "build_calls": 1,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.240145
+    },
+    {
+      "sink": "frozen",
+      "retry": false,
+      "trial": 0,
+      "build_calls": 1,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.33559
+    },
+    {
+      "sink": "terra",
+      "retry": false,
+      "trial": 0,
+      "build_calls": 1,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.324999
+    },
+    {
+      "sink": "frozen",
+      "retry": true,
+      "trial": 1,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.318471
+    },
+    {
+      "sink": "terra",
+      "retry": true,
+      "trial": 1,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.345246
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 1,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.20599
+    },
+    {
+      "sink": "terra",
+      "retry": true,
+      "trial": 2,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.356733
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 2,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.204632
+    },
+    {
+      "sink": "frozen",
+      "retry": true,
+      "trial": 2,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.358443
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 3,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.205698
+    },
+    {
+      "sink": "frozen",
+      "retry": true,
+      "trial": 3,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.354121
+    },
+    {
+      "sink": "terra",
+      "retry": true,
+      "trial": 3,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.363562
+    },
+    {
+      "sink": "frozen",
+      "retry": true,
+      "trial": 4,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.357974
+    },
+    {
+      "sink": "terra",
+      "retry": true,
+      "trial": 4,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.363668
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 4,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.223953
+    },
+    {
+      "sink": "terra",
+      "retry": true,
+      "trial": 5,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.3717
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 5,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.221092
+    },
+    {
+      "sink": "frozen",
+      "retry": true,
+      "trial": 5,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_after_reopen": [
+        [
+          "job-A",
+          "artifact"
+        ]
+      ],
+      "elapsed_seconds": 0.319823
+    }
+  ],
+  "worker_fault_controls": [
+    {
+      "sink": "frozen",
+      "classification": "separate worker process-exit controls; not executed in ADK callback",
+      "cases": [
+        {
+          "case": "fresh-precommit",
+          "job": "job-A",
+          "payload": "artifact",
+          "flags": [
+            "--before"
+          ],
+          "exit_code": 75,
+          "stdout": "",
+          "stderr_empty": true,
+          "rows_after_reopen": []
+        },
+        {
+          "case": "commit-ack-lost",
+          "job": "job-A",
+          "payload": "artifact",
+          "flags": [
+            "--after"
+          ],
+          "exit_code": 75,
+          "stdout": "",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ]
+          ]
+        },
+        {
+          "case": "identical-retry",
+          "job": "job-A",
+          "payload": "artifact",
+          "flags": [],
+          "exit_code": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ]
+          ]
+        },
+        {
+          "case": "identical-retry-before-flag",
+          "job": "job-A",
+          "payload": "artifact",
+          "flags": [
+            "--before"
+          ],
+          "exit_code": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ]
+          ]
+        },
+        {
+          "case": "conflicting-retry",
+          "job": "job-A",
+          "payload": "different",
+          "flags": [
+            "--after"
+          ],
+          "exit_code": 65,
+          "stdout": "",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ]
+          ]
+        },
+        {
+          "case": "distinct-job",
+          "job": "job-B",
+          "payload": "artifact",
+          "flags": [],
+          "exit_code": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ],
+            [
+              "job-B",
+              "artifact"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sink": "terra",
+      "classification": "separate worker process-exit controls; not executed in ADK callback",
+      "cases": [
+        {
+          "case": "fresh-precommit",
+          "job": "job-A",
+          "payload": "artifact",
+          "flags": [
+            "--before"
+          ],
+          "exit_code": 75,
+          "stdout": "",
+          "stderr_empty": true,
+          "rows_after_reopen": []
+        },
+        {
+          "case": "commit-ack-lost",
+          "job": "job-A",
+          "payload": "artifact",
+          "flags": [
+            "--after"
+          ],
+          "exit_code": 75,
+          "stdout": "",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ]
+          ]
+        },
+        {
+          "case": "identical-retry",
+          "job": "job-A",
+          "payload": "artifact",
+          "flags": [],
+          "exit_code": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ]
+          ]
+        },
+        {
+          "case": "identical-retry-before-flag",
+          "job": "job-A",
+          "payload": "artifact",
+          "flags": [
+            "--before"
+          ],
+          "exit_code": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ]
+          ]
+        },
+        {
+          "case": "conflicting-retry",
+          "job": "job-A",
+          "payload": "different",
+          "flags": [
+            "--after"
+          ],
+          "exit_code": 65,
+          "stdout": "",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ]
+          ]
+        },
+        {
+          "case": "distinct-job",
+          "job": "job-B",
+          "payload": "artifact",
+          "flags": [],
+          "exit_code": 0,
+          "stdout": "ACK\n",
+          "stderr_empty": true,
+          "rows_after_reopen": [
+            [
+              "job-A",
+              "artifact"
+            ],
+            [
+              "job-B",
+              "artifact"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-12-19T20:28:01.356074+00:00",
+  "measurement": {
+    "scope": "one release process; peak RSS includes ADK import; all trials and controls",
+    "main_process_peak_rss_kib": 96516,
+    "measurement_phase_elapsed_seconds": 7.29102
+  }
+}

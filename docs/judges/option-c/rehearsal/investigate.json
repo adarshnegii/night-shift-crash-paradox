@@ -1,0 +1,68 @@
+{
+  "fingerprint": "a464a323b7de16992e3fafd10e4ce1efd751dfec638958364f190c89297be148",
+  "out": {
+    "worker": "terra",
+    "pass": true,
+    "checks": {
+      "before_exit_no_ack": true,
+      "empty_queryable_schema": true,
+      "after_exit_no_ack": true,
+      "one_effect_after_commit": true,
+      "identical_retry_ack": true,
+      "retry_no_duplicate": true,
+      "conflict_rejected_unchanged": true,
+      "separate_job_and_integrity": true
+    },
+    "before": {
+      "exists": true,
+      "rows": [],
+      "integrity": "ok"
+    },
+    "after_commit": {
+      "exists": true,
+      "rows": [
+        [
+          "option-c-job-A",
+          "receipt-payload-A"
+        ]
+      ],
+      "integrity": "ok"
+    },
+    "after_retry": {
+      "exists": true,
+      "rows": [
+        [
+          "option-c-job-A",
+          "receipt-payload-A"
+        ]
+      ],
+      "integrity": "ok"
+    },
+    "after_conflict": {
+      "exists": true,
+      "rows": [
+        [
+          "option-c-job-A",
+          "receipt-payload-A"
+        ]
+      ],
+      "integrity": "ok"
+    },
+    "final": {
+      "exists": true,
+      "rows": [
+        [
+          "option-c-job-A",
+          "receipt-payload-A"
+        ],
+        [
+          "option-c-job-B",
+          "receipt-payload-A"
+        ]
+      ],
+      "integrity": "ok"
+    }
+  },
+  "digest": "f331c8826d37eea8e76ac72d7c4a6b90d2874528314349cf188d5209b6ab6514",
+  "artifacts": {}
+}

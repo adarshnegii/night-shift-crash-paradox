@@ -1,0 +1,9 @@
+{
+  "classification": "separate repeat, not included in primary run totals",
+  "started_utc": "2026-12-19T19:16:20.927025+00:00",
+  "finished_utc": "2026-12-19T19:16:24.647162+00:00",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "actual_sigkills": 10,
+  "outcome": "passed same independent semantic verifier"
+}

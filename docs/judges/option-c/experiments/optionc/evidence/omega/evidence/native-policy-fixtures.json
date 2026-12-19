@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-19T18:55:19.598Z",
+  "results": [
+    {
+      "label": "missing",
+      "classification": "SYNTHETIC FIXTURE, NOT A HISTORICAL OR LIVE SONAR RESULT",
+      "fixture": [],
+      "outcome": {
+        "decision": "HOLD",
+        "reason": "no matching check run for sha/app/name"
+      }
+    },
+    {
+      "label": "stale",
+      "classification": "SYNTHETIC FIXTURE, NOT A HISTORICAL OR LIVE SONAR RESULT",
+      "fixture": [
+        {
+          "id": 1001,
+          "name": "SonarCloud Code Analysis",
+          "head_sha": "871d4451ef4775b6a63f23900852a61828e9e493",
+          "app": {
+            "id": 12526
+          },
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-19T18:37:48Z",
+          "details_url": "https://sonarcloud.io/"
+        }
+      ],
+      "outcome": {
+        "decision": "HOLD",
+        "reason": "no matching check run for sha/app/name"
+      }
+    },
+    {
+      "label": "neutral",
+      "classification": "SYNTHETIC FIXTURE, NOT A HISTORICAL OR LIVE SONAR RESULT",
+      "fixture": [
+        {
+          "id": 1001,
+          "name": "SonarCloud Code Analysis",
+          "head_sha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+          "app": {
+            "id": 12526
+          },
+          "status": "completed",
+          "conclusion": "neutral",
+          "started_at": "2026-12-19T18:37:48Z",
+          "details_url": "https://sonarcloud.io/"
+        }
+      ],
+      "outcome": {
+        "decision": "HOLD",
+        "reason": "latest check did not succeed"
+      }
+    },
+    {
+      "label": "failed",
+      "classification": "SYNTHETIC FIXTURE, NOT A HISTORICAL OR LIVE SONAR RESULT",
+      "fixture": [
+        {
+          "id": 1001,
+          "name": "SonarCloud Code Analysis",
+          "head_sha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+          "app": {
+            "id": 12526
+          },
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-19T18:37:48Z",
+          "details_url": "https://sonarcloud.io/"
+        }
+      ],
+      "outcome": {
+        "decision": "HOLD",
+        "reason": "latest check did not succeed"
+      }
+    },
+    {
+      "label": "older_success_superseded",
+      "classification": "SYNTHETIC FIXTURE, NOT A HISTORICAL OR LIVE SONAR RESULT",
+      "fixture": [
+        {
+          "id": 1001,
+          "name": "SonarCloud Code Analysis",
+          "head_sha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+          "app": {
+            "id": 12526
+          },
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-19T18:37:48Z",
+          "details_url": "https://sonarcloud.io/"
+        },
+        {
+          "id": 1002,
+          "name": "SonarCloud Code Analysis",
+          "head_sha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+          "app": {
+            "id": 12526
+          },
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-19T18:38:59Z",
+          "details_url": "https://sonarcloud.io/"
+        }
+      ],
+      "outcome": {
+        "decision": "HOLD",
+        "reason": "latest check did not succeed"
+      }
+    }
+  ]
+}

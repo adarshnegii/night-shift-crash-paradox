@@ -1,0 +1,38 @@
+{
+  "killTimeUtc": "2026-12-19T20:28:01.978253+00:00",
+  "signal": "SIGKILL",
+  "actualReturnCode": -9,
+  "checkpointAtKill": "c7a02c55f1475a65f0c4a6f6edba0e3a80068a119d2c2397e424be954a141959",
+  "savedFrontier": [
+    "sonar"
+  ],
+  "completedOnce": [
+    "load",
+    "investigate",
+    "plan",
+    "repair",
+    "verify",
+    "interruption",
+    "adk"
+  ],
+  "preservedExpandedArtifacts": {
+    "interruption-evidence.json": "488aeecd38f73016dadf085f218f5d6e948287213fedd21c733585985a045c62",
+    "adk-run/adk-2.12.0.json": "15b25eee59b887f1a472aad33c9ba8849e99ef3bc5a3682d8f1ab541ed2f6d3d",
+    "adk-run/adk-2.14.0.json": "a23afdf17b92409d8e899c085f7e720856a28969f6a20e8f29ca6789461fa1e9",
+    "adk-run/verification.json": "7d7275e9443aeae71182c6b44e5802aaea4e1723f3d81fe73d2f458be12e9563"
+  },
+  "decisionAfterResume": {
+    "decision": "HUMAN REVIEW",
+    "worker": "terra",
+    "quality": "REVIEW",
+    "mergeAuthority": false,
+    "repairRequests": 0,
+    "resourceSummary": {
+      "samples": 6,
+      "peakGroupRssMiB": 130.78,
+      "minAvailableMiB": 3154,
+      "peakGroupProcesses": 7
+    }
+  },
+  "at": "2026-12-19T20:28:06.086940+00:00"
+}

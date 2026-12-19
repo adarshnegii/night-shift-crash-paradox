@@ -1,0 +1,11 @@
+{
+  "fingerprint": "a464a323b7de16992e3fafd10e4ce1efd751dfec638958364f190c89297be148",
+  "out": {
+    "profile": "terra",
+    "digest": "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd",
+    "revision": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+    "executionTrust": "bundled reviewed public source only"
+  },
+  "digest": "91e53976b669059303d82bef316a8fe60e05b52dc66f31d97307648817b304c0",
+  "artifacts": {}
+}

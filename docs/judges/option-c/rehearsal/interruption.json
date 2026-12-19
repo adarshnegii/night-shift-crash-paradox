@@ -1,0 +1,13 @@
+{
+  "fingerprint": "a464a323b7de16992e3fafd10e4ce1efd751dfec638958364f190c89297be148",
+  "out": {
+    "outcome": "PASS",
+    "mode": "fresh existing P5 experiment; exact frozen and Terra controls",
+    "summary": "PASS: 10 real SIGKILL observations; both exact workers; 60 simultaneous identical invocations, 60 mixed invocations (30 conflicts), 10 distinct jobs, 2 disarmed controls.",
+    "error": ""
+  },
+  "digest": "a13161799cfee6a7ee4af8b438a0eba41b1633cc9dfd9b9c7ede42c01907caf3",
+  "artifacts": {
+    "interruption-evidence.json": "488aeecd38f73016dadf085f218f5d6e948287213fedd21c733585985a045c62"
+  }
+}

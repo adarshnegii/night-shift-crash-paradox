@@ -1,0 +1,25 @@
+{"at":"2026-12-19T20:27:31.392Z","step":"load:start"}
+{"at":"2026-12-19T20:27:31.392Z","step":"load:done","milliseconds":0,"memoryAvailableMiB":3279}
+{"at":"2026-12-19T20:27:31.393Z","step":"investigate:start"}
+{"at":"2026-12-19T20:27:31.829Z","step":"resource-sample","peakGroupRssMiB":38.3,"peakGroupProcesses":2,"minimumAvailableMiB":3267,"minimumFreeDiskMiB":3486,"elapsedMs":387,"scope":"sampled Linux process group; not a sandbox or delegated cgroup"}
+{"at":"2026-12-19T20:27:31.829Z","step":"investigate:done","milliseconds":436,"memoryAvailableMiB":3279}
+{"at":"2026-12-19T20:27:31.830Z","step":"plan:start"}
+{"at":"2026-12-19T20:27:31.831Z","step":"plan:done","milliseconds":1,"memoryAvailableMiB":3298}
+{"at":"2026-12-19T20:27:31.833Z","step":"repair:start"}
+{"at":"2026-12-19T20:27:31.833Z","step":"repair:done","milliseconds":0,"memoryAvailableMiB":3297}
+{"at":"2026-12-19T20:27:31.835Z","step":"verify:start"}
+{"at":"2026-12-19T20:27:32.246Z","step":"resource-sample","peakGroupRssMiB":34.73,"peakGroupProcesses":2,"minimumAvailableMiB":3268,"minimumFreeDiskMiB":3486,"elapsedMs":363,"scope":"sampled Linux process group; not a sandbox or delegated cgroup"}
+{"at":"2026-12-19T20:27:32.246Z","step":"verify:done","milliseconds":411,"memoryAvailableMiB":3297}
+{"at":"2026-12-19T20:27:32.247Z","step":"interruption:start"}
+{"at":"2026-12-19T20:27:37.054Z","step":"resource-sample","peakGroupRssMiB":124.8,"peakGroupProcesses":7,"minimumAvailableMiB":3233,"minimumFreeDiskMiB":3486,"elapsedMs":4759,"scope":"sampled Linux process group; not a sandbox or delegated cgroup"}
+{"at":"2026-12-19T20:27:37.271Z","step":"resource-sample","peakGroupRssMiB":9.26,"peakGroupProcesses":1,"minimumAvailableMiB":3289,"minimumFreeDiskMiB":3486,"elapsedMs":168,"scope":"sampled Linux process group; not a sandbox or delegated cgroup"}
+{"at":"2026-12-19T20:27:37.271Z","step":"interruption:done","milliseconds":5024,"memoryAvailableMiB":3268}
+{"at":"2026-12-19T20:27:37.273Z","step":"adk:start"}
+{"at":"2026-12-19T20:28:01.974Z","step":"resource-sample","peakGroupRssMiB":130.78,"peakGroupProcesses":3,"minimumAvailableMiB":3154,"minimumFreeDiskMiB":3486,"elapsedMs":24653,"scope":"sampled Linux process group; not a sandbox or delegated cgroup"}
+{"at":"2026-12-19T20:28:01.975Z","step":"adk:done","milliseconds":24702,"memoryAvailableMiB":3297}
+{"at":"2026-12-19T20:28:01.976Z","step":"saved-boundary","next":"sonar"}
+{"at":"2026-12-19T20:28:04.056Z","step":"sonar:start"}
+{"at":"2026-12-19T20:28:06.003Z","step":"resource-sample","peakGroupRssMiB":35.71,"peakGroupProcesses":1,"minimumAvailableMiB":3260,"minimumFreeDiskMiB":3486,"elapsedMs":1894,"scope":"sampled Linux process group; not a sandbox or delegated cgroup"}
+{"at":"2026-12-19T20:28:06.004Z","step":"sonar:done","milliseconds":1948,"memoryAvailableMiB":3290}
+{"at":"2026-12-19T20:28:06.010Z","step":"report:start"}
+{"at":"2026-12-19T20:28:06.011Z","step":"report:done","milliseconds":1,"memoryAvailableMiB":3264}

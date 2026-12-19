@@ -1,0 +1,54 @@
+{
+  "fingerprint": "a464a323b7de16992e3fafd10e4ce1efd751dfec638958364f190c89297be148",
+  "out": {
+    "outcome": "REVIEW",
+    "mode": "fresh exact-revision read only",
+    "check": {
+      "decision": "REVIEW",
+      "merge_authority": false,
+      "status_write": false,
+      "suggested_commit_status": {
+        "context": "Crash Paradox / explicit Sonar approval",
+        "state": "failure"
+      },
+      "pr": 4,
+      "expected_head": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+      "sonar_app": 12526,
+      "reason": "explicit Sonar success confirmed twice",
+      "check_id": 155897612633,
+      "pr_reported_base_sha": "871d4451ef4775b6a63f23900852a61828e9e493",
+      "current_base_sha": "0af99b8bc47f15cf38e38cbc8bb8f84255e49b7d",
+      "comparison_status": "diverged",
+      "ahead_by": 1,
+      "behind_by": 2,
+      "github_test_merge_sha": "93501de458ba7ce6e3b961143c5c4b2ec631172a",
+      "pr_draft": true,
+      "github_mergeable": true,
+      "github_mergeable_state": "clean",
+      "blockers_outside_quality": [
+        "draft PR",
+        "PR-reported base differs from live protected branch",
+        "head is not ahead of the exact current base"
+      ],
+      "analysis_time": "2026-12-19T18:37:48+00:00",
+      "advisory_status_sequence": [
+        {
+          "target_sha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+          "context": "Crash Paradox / explicit Sonar approval",
+          "state": "pending"
+        },
+        {
+          "target_sha": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+          "context": "Crash Paradox / explicit Sonar approval",
+          "state": "failure"
+        }
+      ],
+      "observed_at": "2026-12-19T20:28:05.896789+00:00",
+      "transport": "anonymous HTTPS",
+      "transport_errors": []
+    },
+    "mergeAuthority": false
+  },
+  "digest": "0c67b64ea1770ff1e2a3228dab63df78e914989d8f776f4e48f4d402000318d8",
+  "artifacts": {}
+}

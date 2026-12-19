@@ -1,0 +1,11 @@
+{
+  "fingerprint": "a464a323b7de16992e3fafd10e4ce1efd751dfec638958364f190c89297be148",
+  "out": {
+    "investigationIncomplete": false,
+    "repairNeeded": false,
+    "canReplay": false,
+    "expanded": true
+  },
+  "digest": "4655bfe9fa77f09123668908ce27a0fefafdafecb980d9000b0452361e47f74f",
+  "artifacts": {}
+}

@@ -1,0 +1,289 @@
+{
+  "schema": "crash-paradox.terra-correction.v1",
+  "run_boundary": {
+    "class": "separate live Terra experiment",
+    "historical_candidate": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+    "historical_evidence_commit": "7efbe8692ec8aac4361d69670d903eed357f40a0",
+    "not_part_of_historical_run": true
+  },
+  "baseline": {
+    "commit_then_crash_exit": 75,
+    "crash_ack": false,
+    "retry_exit": 0,
+    "retry_ack": true,
+    "receipts_for_same_job": 2
+  },
+  "sources": {
+    "original": "a6c06e51831563ddfcd88ea78ee2e5aba80435af0911b0342af9f15a563243a1",
+    "rejected": "d5505ba914bc439a7f555844c11bf6c87c5661040b349bb4066a293b4e823c2c",
+    "accepted": "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd"
+  },
+  "first": {
+    "proposal": {
+      "provider": "ChatGPT OAuth via Tirion",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium",
+      "exit": 0,
+      "intentional_launches": 1,
+      "transport_request_count": null,
+      "response_sha256": "427ccb6cc79e78a1f5a9178c299af38122637ec56b999b9e3a92d3c11d5d93c9",
+      "proposal_sha256": "d5505ba914bc439a7f555844c11bf6c87c5661040b349bb4066a293b4e823c2c",
+      "duration_ms": 15167
+    },
+    "verifier": {
+      "ok": false,
+      "completed": [
+        "missing payload",
+        "unknown fault",
+        "precommit"
+      ],
+      "failure": "no such table: receipts",
+      "exit": 0,
+      "proposal_sha256": "d5505ba914bc439a7f555844c11bf6c87c5661040b349bb4066a293b4e823c2c"
+    },
+    "events": [
+      {
+        "at": "2026-12-19T18:23:49.146Z",
+        "stage": "preflight"
+      },
+      {
+        "at": "2026-12-19T18:23:49.616Z",
+        "stage": "diagnose"
+      },
+      {
+        "at": "2026-12-19T18:24:05.543Z",
+        "stage": "delegate"
+      },
+      {
+        "at": "2026-12-19T18:24:06.370Z",
+        "stage": "verify"
+      },
+      {
+        "at": "2026-12-19T18:24:06.386Z",
+        "stage": "decision"
+      }
+    ]
+  },
+  "omega_feedback": {
+    "proposal_sha256": "d5505ba914bc439a7f555844c11bf6c87c5661040b349bb4066a293b4e823c2c",
+    "verifier_failure": "no such table: receipts",
+    "completed_checks": [
+      "missing payload",
+      "unknown fault",
+      "precommit"
+    ]
+  },
+  "prompt_receipt": {
+    "sha256": "45aa1924f6ce5d54acb70a140a21459ee5d7e3739c28a7ca09227618f83f7bd5",
+    "public_baseline_sha256": "a6c06e51831563ddfcd88ea78ee2e5aba80435af0911b0342af9f15a563243a1",
+    "prior_proposal_sha256": "d5505ba914bc439a7f555844c11bf6c87c5661040b349bb4066a293b4e823c2c"
+  },
+  "second": {
+    "proposal": {
+      "provider": "ChatGPT OAuth via Tirion",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium",
+      "exit": 0,
+      "intentional_launches": 1,
+      "transport_request_count": null,
+      "response_sha256": "b461e6aeab130629083bd5071c9c3c15a50efc78f904234d4c872de5b211a86e",
+      "proposal_sha256": "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd",
+      "duration_ms": 10050
+    },
+    "verifier": {
+      "ok": true,
+      "completed": [
+        "missing payload",
+        "unknown fault",
+        "precommit",
+        "postcommit",
+        "flag as payload",
+        "same content different ID",
+        "conflict",
+        "concurrent 0",
+        "concurrent 1",
+        "concurrent 2",
+        "concurrent 3",
+        "concurrent 4",
+        "concurrent 5",
+        "existing identical with --before",
+        "existing identical with --after",
+        "existing conflict with --before",
+        "existing conflict with --after",
+        "mixed concurrent retry 0",
+        "mixed concurrent retry 1",
+        "mixed concurrent retry 2",
+        "mixed concurrent retry 3",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.12.0 trace",
+        "ADK 2.14.0 trace",
+        "ADK 2.14.0 trace",
+        "ADK 2.14.0 trace",
+        "ADK 2.14.0 trace",
+        "ADK 2.14.0 trace"
+      ],
+      "exit": 0,
+      "proposal_sha256": "75f2a578f624c4b4b052eec7aa261e2a44ef9e76198d8791f2194d32e332eccd"
+    },
+    "events": [
+      {
+        "at": "2026-12-19T18:31:10.020Z",
+        "stage": "preflight"
+      },
+      {
+        "at": "2026-12-19T18:31:20.864Z",
+        "stage": "delegate2"
+      },
+      {
+        "at": "2026-12-19T18:31:24.588Z",
+        "stage": "verify2"
+      },
+      {
+        "at": "2026-12-19T18:31:24.607Z",
+        "stage": "delegate3"
+      },
+      {
+        "at": "2026-12-19T18:31:24.624Z",
+        "stage": "verify3"
+      },
+      {
+        "at": "2026-12-19T18:31:24.651Z",
+        "stage": "decision"
+      }
+    ]
+  },
+  "decision_at_runtime": {
+    "status": "HOLD",
+    "reason": "Passed behavior; fresh exact Sonar check had not been obtained yet",
+    "attempt_three": "skipped after pass"
+  },
+  "accounting": {
+    "lifetime_of_benchmark_intentional_limit": 6,
+    "reserved": 3,
+    "remaining": 3,
+    "genuine_proposals": 2,
+    "pre_inference_cli_failures": 1,
+    "internal_transport_requests": null,
+    "request_three_launched": false
+  },
+  "sonar": {
+    "commit": "93eec8959b138e0bf636b2d41e2de6e770d1052a",
+    "pr": 4,
+    "base": "871d4451ef4775b6a63f23900852a61828e9e493",
+    "app_id": 12526,
+    "app_slug": "sonarqubecloud",
+    "check_id": 155897612633,
+    "status": "completed",
+    "conclusion": "success",
+    "analysis_at": "2026-12-19T18:37:48+0000",
+    "check_completed_at": "2026-12-19T18:38:05Z",
+    "quality_gate": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "ignored_conditions": false,
+    "new_issues": 0,
+    "new_hotspots": 0,
+    "new_lines": 26,
+    "merged": false
+  },
+  "persisted_observations": [
+    {
+      "assertion": "baseline",
+      "source": "recorded original diagnosis",
+      "observation_type": "direct-count",
+      "description": "A committed without ACK and replayed; reopened SQLite counted two receipts for one job."
+    },
+    {
+      "assertion": "rejected-precommit",
+      "source": "fresh disposable database queries during the recorded native verifier",
+      "observation_type": "direct-query-error",
+      "description": "Exit 75 without ACK was observed. The independent SQLite query returned no such table: receipts."
+    },
+    {
+      "assertion": "accepted-precommit",
+      "source": "fresh disposable database queries during the recorded native verifier",
+      "observation_type": "verified-row-assertion",
+      "description": "Exit 75 without ACK; reopened receipts table was queryable and empty. Candidate exits before INSERT, not after an uncommitted INSERT."
+    },
+    {
+      "assertion": "accepted-postcommit",
+      "source": "fresh disposable database queries during the recorded native verifier",
+      "observation_type": "verified-row-assertion",
+      "description": "Exit 75 without ACK; one exact job/payload pair in the reopened database."
+    },
+    {
+      "assertion": "accepted-conflicts",
+      "source": "fresh disposable database queries during the recorded native verifier",
+      "observation_type": "verified-row-assertion",
+      "description": "After a distinct ID and conflict, the exact two original ID/payload pairs persisted unchanged."
+    },
+    {
+      "assertion": "accepted-concurrency",
+      "source": "fresh disposable database queries during the recorded native verifier",
+      "observation_type": "verified-row-assertion",
+      "description": "Six concurrent identical requests for another ID produced a single corresponding row; mixed identical and conflicting retries left the row set unchanged."
+    },
+    {
+      "assertion": "accepted-adk-patterns",
+      "source": "fresh disposable database queries during the recorded native verifier",
+      "observation_type": "verified-row-assertion",
+      "description": "Fifteen replayed handler calls for ten additional IDs each preserved one row per ID. These are input patterns, not actual SDK executions in this run."
+    }
+  ],
+  "links": {
+    "pr": "https://github.com/adarshnegii/night-shift-crash-paradox/pull/4",
+    "check": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/155897612633",
+    "dashboard": "https://sonarcloud.io/dashboard?id=adarshnegii_night-shift-crash-paradox&pullRequest=4",
+    "historical": "https://github.com/adarshnegii/night-shift-crash-paradox/tree/7efbe8692ec8aac4361d69670d903eed357f40a0/runs/2026-12-18",
+    "rubric": "https://www.wemakedevs.org/hackathons/nightshift#judging"
+  },
+  "integrity_limit": "Projection of local native artifacts; hashes detect changes, not provider signatures or independent authorship authentication."
+}

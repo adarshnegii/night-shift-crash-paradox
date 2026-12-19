@@ -1,0 +1,16 @@
+{
+  "name": "night-shift-crash-paradox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "python3 -B verify-evidence.py && python3 -B replay/verify-restart.py"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0"
+  },
+  "license": "MIT"
+}

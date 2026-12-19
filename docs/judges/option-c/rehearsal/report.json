@@ -1,0 +1,18 @@
+{
+  "fingerprint": "a464a323b7de16992e3fafd10e4ce1efd751dfec638958364f190c89297be148",
+  "out": {
+    "decision": "HUMAN REVIEW",
+    "worker": "terra",
+    "quality": "REVIEW",
+    "mergeAuthority": false,
+    "repairRequests": 0,
+    "resourceSummary": {
+      "samples": 6,
+      "peakGroupRssMiB": 130.78,
+      "minAvailableMiB": 3154,
+      "peakGroupProcesses": 7
+    }
+  },
+  "digest": "299fbf77598407cdd4e204e541327b4e8d0ba556dc8753ec062ec4bdcb672021",
+  "artifacts": {}
+}
