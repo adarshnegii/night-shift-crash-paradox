@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "candidate": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+  "worker_sha256": {
+    "candidate.py": "3ef174f80d0e120e6f024f3fb73ce391b8bc706569cdc0e6a1bd9fec4fd616dc",
+    "database.py": "1866a33df0291fe42fe716b1c1ea6e9348ddeec066c88e8890e015e45f9b8eb3"
+  },
+  "adk": "2.14.0",
+  "python": "3.12.16",
+  "started_utc": "2026-12-19T03:38:05.200380+00:00",
+  "trial_order": "alternating sink order by repetition",
+  "trials": [
+    {
+      "sink": "append",
+      "retry": false,
+      "trial": 0,
+      "build_calls": 1,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "guarded",
+      "retry": false,
+      "trial": 0,
+      "build_calls": 1,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "guarded",
+      "retry": true,
+      "trial": 1,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 1,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 2,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "guarded",
+      "retry": true,
+      "trial": 2,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "guarded",
+      "retry": true,
+      "trial": 3,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 3,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 4,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "guarded",
+      "retry": true,
+      "trial": 4,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "guarded",
+      "retry": true,
+      "trial": 5,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    },
+    {
+      "sink": "append",
+      "retry": true,
+      "trial": 5,
+      "build_calls": 2,
+      "sink_calls": 1,
+      "adk_stored_outputs": 1,
+      "persisted_receipts": 1,
+      "rows_match_logical_operation": true
+    }
+  ],
+  "finished_utc": "2026-12-19T03:38:06.281400+00:00"
+}
