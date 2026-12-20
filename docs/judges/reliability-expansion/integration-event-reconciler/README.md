@@ -32,4 +32,4 @@ Validate design in a separately authorized sandbox first. Run the receiver outsi
 
 [GitHub required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks) • [GitHub merge-group events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#merge_group) • [Official Night Shift rubric](https://www.wemakedevs.org/hackathons/nightshift#judging).
 
-sponsor_gate.py is byte-pinned from the published P3 exhibit, commit a19a7364580dd8265a1b8ea416ffb53d87a6da9e. enforce.py is included as an unchanged **reference** to the adjacent strict-local-gate local receiver; this planner never calls its allow path or publishes its outputs.
+The reconciler uses the adjacent strict-local-gate copy of the byte-pinned evaluator from the published P3 exhibit, commit a19a7364580dd8265a1b8ea416ffb53d87a6da9e. The local sponsor_gate.py and enforce.py entry points are compatibility wrappers that verify the canonical source before loading it. Run the examples with both exhibit directories present. This planner does not call the receiver allow path or publish its outputs.
