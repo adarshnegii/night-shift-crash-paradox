@@ -1,21 +1,30 @@
-name: Merged main coverage validation (no Sonar credentials)
+name: Exact pull request coverage validation (no Sonar credentials)
 on:
   push:
     branches: [pilot/coverage-only-20261220]
 permissions:
   contents: read
   actions: read
+  pull-requests: read
 jobs:
   measure:
     runs-on: ubuntu-22.04
     timeout-minutes: 8
     env:
-      TARGET: 1cdda24e050627b396e55483bef3179d884df9c8
+      TARGET: b9c4268991a0e5a1c8f8b77e90959ec27b1430fc
+      BASE: 1cdda24e050627b396e55483bef3179d884df9c8
+      TREE: b5e41c484a91e2c104f982a500a88cf50f22504c
+      PR_NUMBER: '10'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           path: controller
           persist-credentials: false
+      - name: Resolve approved exact target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: bash controller/.github/coverage/phase62/resolve-producer.sh > "$RUNNER_TEMP/source-target.json"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ env.TARGET }}
@@ -86,7 +95,8 @@ jobs:
           set -euo pipefail
           w=$(mktemp -d /tmp/cp-pilot-home.XXXXXXXX)
           trap 'rmdir "$w" 2>/dev/null || true' EXIT
-          test "$(git rev-parse HEAD^{tree})" = 9b462690b8268503c089d72d1c26e78f2513dc7b
+          test "$(git rev-parse HEAD^{tree})" = "$TREE"
+          git merge-base --is-ancestor "$BASE" "$TARGET"
           test "$(git -C ../original rev-parse HEAD)" = 7efbe8692ec8aac4361d69670d903eed357f40a0
           test "$(git -C ../pr7 rev-parse HEAD)" = 38779db500b03f9f1b0ff6b8b32ba73db147e503
           (cd ../original && sha256sum -c EVIDENCE-SHA256SUMS)
@@ -106,8 +116,13 @@ jobs:
           node --version >> "$reports/versions.txt"
           /usr/bin/bwrap --version >> "$reports/versions.txt"
           test ! -u /usr/bin/bwrap
-          jq -n --arg source "$TARGET" --arg controller "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" '{source:$source,controller:$controller,run:$run,attempt:$attempt}' > "$reports/provenance.json"
+          python -I ../controller/.github/coverage/phase62/provenance.py "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" < "$RUNNER_TEMP/source-target.json" > "$reports/provenance.json"
           (cd "$reports" && sha256sum *.xml *.info *.json *.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Recheck the measured exact target before upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: bash controller/.github/coverage/phase62/resolve-producer.sh | diff - "$RUNNER_TEMP/source-target.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: expanded-coverage-${{ github.run_id }}-${{ github.run_attempt }}
