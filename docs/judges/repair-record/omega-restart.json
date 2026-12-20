@@ -1,0 +1,284 @@
+{
+  "event": {
+    "activeStage": "native",
+    "actualModelRequests": 0,
+    "actualSignal": "SIGKILL",
+    "adoptedOriginalResult": true,
+    "beforeReceiptsPreserved": {
+      "interrupt.receipt.json": "f5dce974b045bcdfbaaee841a52c0d78f96cddff130868cdbaefb60fb5a1afa4",
+      "inventory.receipt.json": "efde9ff14ae3632ffd05289061bfde29f4d6200a26a8f3247c018cf33f539811",
+      "pressure.receipt.json": "31c545ce9e47b6e61da4e6bc66fe2f0161a6eb012dde4bd73294410ed1953b61"
+    },
+    "childActuallyStartedAndHadNoTerminalReceiptAtSignal": true,
+    "coordinatorExit": -9,
+    "coordinatorReapedUtc": "2026-12-20T08:38:17.033+00:00",
+    "coordinatorSignalUtc": "2026-12-20T08:38:17.018+00:00",
+    "elapsedSeconds": 21.728,
+    "finalDecision": "HUMAN REVIEW",
+    "independentChildSurvivedOrReturned": true,
+    "resultSha256": "f2e68a1bfe14695435b5b11080c16e8e7185f6ff52e0b6ea0fa407982523b508",
+    "resumedUtc": "2026-12-20T08:38:17.034+00:00",
+    "stageCompletedUtc": "2026-12-20T08:38:30.616+00:00",
+    "stageOutcome": {
+      "head": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+      "scope": "native fenced exact PR7 regression; only supplied named suites are claimed",
+      "suites": {
+        "native_final_prereqs.py": "NATIVE_FINAL_PREREQUISITES_ONLY",
+        "native_scratch.py": "NATIVE_DEFENSIVE_CONTROLS_ONLY",
+        "native_v22.py": "NATIVE_BEHAVIOR_ONLY"
+      },
+      "tree": "0f9c4e53c35caf5acb943d8906e50e3bc2491f38",
+      "verdict": "PASS"
+    },
+    "verifiedUtc": "2026-12-20T08:38:32.860+00:00"
+  },
+  "limit": "Later guarded native rehearsal. Actual coordinator SIGKILL during independent native PR #7 verification. No provider request, overnight run, or authority to merge. Separate public keyless Option C replay reproduces the mechanism, not these same timestamped observations.",
+  "native_observations": {
+    "head": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+    "observations": {
+      "native_final_prereqs.py": {
+        "details": {
+          "journal": {
+            "absentHeldWithoutJournalCreation": true,
+            "approvedExistingObservedGeneration": 1,
+            "schemaAndRowsUnchanged": true
+          },
+          "liveModelCalls": 0,
+          "mergeAuthority": false,
+          "policy": {
+            "absentBeforeGitAndSponsor": true,
+            "approvedPresentLocalPolicyResult": "ALLOW LOCAL FF ONLY (synthetic sponsor reader)",
+            "compatibilityWrapperHoldsMissingPolicy": true,
+            "liveSponsorCalls": 0
+          }
+        },
+        "outputSha256": "2ad5360450e5a34dfcbfe5a7723a1088a3b8686fca501509ca2ff70334da6c28",
+        "verdict": "NATIVE_FINAL_PREREQUISITES_ONLY"
+      },
+      "native_scratch.py": {
+        "details": null,
+        "outputSha256": "13252272c679466b5e83d60a3815c0e5868973d8abd4659e40e93e39c508b25c",
+        "verdict": "NATIVE_DEFENSIVE_CONTROLS_ONLY"
+      },
+      "native_v22.py": {
+        "details": [
+          {
+            "cases": 6,
+            "entrypoint": "strict-local-gate/test_private_receiver.py",
+            "mode": "immutable policy assertions",
+            "testLogSha256": "9e4d063addd154fe3416123d64ef223972efe3254bcf4116613a1923b387fc44"
+          },
+          {
+            "cases": 8,
+            "entrypoint": "integration-event-reconciler/test_reconcile.py",
+            "mode": "immutable policy assertions",
+            "testLogSha256": "0a52c3c66423d566d6e2742cf2c82bbe853c47e00c86bdd1b4d2d5ff93033a62"
+          },
+          {
+            "distinctJobs": 13,
+            "entrypoint": "adoption/screen/bench/check.py",
+            "integrity": "ok",
+            "mode": "positive",
+            "payloadDistribution": {
+              "--after": 2,
+              "--before": 1,
+              "artifact": 10
+            },
+            "receipts": 13,
+            "result": "PASS",
+            "stdoutSha256": "cb763f30b530af1ec25a3a3947b3bf1c9bc081bc18ac8c8729152e592848b62d",
+            "workerInvocations": 36
+          },
+          {
+            "distinctJobs": 1,
+            "entrypoint": "adoption/screen/bench/check.py",
+            "integrity": "ok",
+            "mode": "negative",
+            "receipts": 2,
+            "result": "REPRODUCED ORIGINAL DEFECT",
+            "stdoutSha256": "57e49bddf2d999e7b58bcc75fa03bd1a3ed7f9edf0008e2e1b159f834f3c26da"
+          },
+          {
+            "distinctJobs": 13,
+            "entrypoint": "dispatch-replay/bench/check.py",
+            "integrity": "ok",
+            "mode": "positive",
+            "payloadDistribution": {
+              "--after": 2,
+              "--before": 1,
+              "artifact": 10
+            },
+            "receipts": 13,
+            "result": "PASS",
+            "stdoutSha256": "cb763f30b530af1ec25a3a3947b3bf1c9bc081bc18ac8c8729152e592848b62d",
+            "workerInvocations": 36
+          },
+          {
+            "distinctJobs": 1,
+            "entrypoint": "dispatch-replay/bench/check.py",
+            "integrity": "ok",
+            "mode": "negative",
+            "receipts": 2,
+            "result": "REPRODUCED ORIGINAL DEFECT",
+            "stdoutSha256": "57e49bddf2d999e7b58bcc75fa03bd1a3ed7f9edf0008e2e1b159f834f3c26da"
+          },
+          {
+            "entrypoint": "adoption/screen/bench/verify.py",
+            "mode": "canonical pinned root fixture",
+            "result": "REPRODUCED ORIGINAL DEFECT"
+          },
+          {
+            "entrypoint": "adoption/screen/bench/verify.py",
+            "mode": "different fixture rejected before execution"
+          },
+          {
+            "entrypoint": "adoption/screen/bench/verify.py",
+            "mode": "different helper rejected before execution"
+          },
+          {
+            "entrypoint": "dispatch-replay/bench/verify.py",
+            "mode": "canonical pinned root fixture",
+            "result": "REPRODUCED ORIGINAL DEFECT"
+          },
+          {
+            "entrypoint": "dispatch-replay/bench/verify.py",
+            "mode": "different fixture rejected before execution"
+          },
+          {
+            "entrypoint": "dispatch-replay/bench/verify.py",
+            "mode": "different helper rejected before execution"
+          },
+          {
+            "entrypoint": "admit_worker.py",
+            "mode": "wrong reviewed digest HOLD without execution"
+          },
+          {
+            "cases": 36,
+            "entrypoint": "admit_worker.py",
+            "mode": "pinned native admission"
+          }
+        ],
+        "outputSha256": "39ce702f9309ad195b8dc4de70a1fb65026265baf247619ac8167336a31eaa79",
+        "verdict": "NATIVE_BEHAVIOR_ONLY"
+      }
+    },
+    "tree": "0f9c4e53c35caf5acb943d8906e50e3bc2491f38"
+  },
+  "report": {
+    "actualModelRequests": 0,
+    "coordinatorAdoptedIndependentResult": true,
+    "decision": "HUMAN REVIEW",
+    "engine": "@future-agi/omega-core 1.5.0",
+    "episode": "controlled private preparation rehearsal",
+    "mergeAuthority": false,
+    "officialSecondExecution": "not run, not simulated, and not authorized by this rehearsal",
+    "resources": {
+      "minObservedMemMiB": 2659,
+      "peakSampledOwnedStageRssMiB": 140.79,
+      "stages": {
+        "interrupt": {
+          "elapsedMs": 3307,
+          "limitScope": "sampled process group; native adapter additionally uses owned systemd scope",
+          "minimumFreeDiskMiB": 2994,
+          "minimumMemMiB": 2684,
+          "sampledPeakGroupRssMiB": 140.79,
+          "sampledPeakGroupTasks": 8,
+          "samples": 35
+        },
+        "native": {
+          "elapsedMs": 13666,
+          "limitScope": "sampled process group; native adapter additionally uses owned systemd scope",
+          "minimumFreeDiskMiB": 2994,
+          "minimumMemMiB": 2659,
+          "sampledPeakGroupRssMiB": 51.44,
+          "sampledPeakGroupTasks": 3,
+          "samples": 142
+        },
+        "pressure": {
+          "elapsedMs": 386,
+          "limitScope": "sampled process group; native adapter additionally uses owned systemd scope",
+          "minimumFreeDiskMiB": 2994,
+          "minimumMemMiB": 2746,
+          "sampledPeakGroupRssMiB": 59.16,
+          "sampledPeakGroupTasks": 3,
+          "samples": 5
+        },
+        "sonar": {
+          "elapsedMs": 2099,
+          "limitScope": "sampled process group; native adapter additionally uses owned systemd scope",
+          "minimumFreeDiskMiB": 2994,
+          "minimumMemMiB": 2703,
+          "sampledPeakGroupRssMiB": 26.79,
+          "sampledPeakGroupTasks": 1,
+          "samples": 19
+        }
+      }
+    },
+    "stages": [
+      {
+        "filesChecked": 29,
+        "mode": "local",
+        "name": "inventory",
+        "receiptSha256": "efde9ff14ae3632ffd05289061bfde29f4d6200a26a8f3247c018cf33f539811",
+        "scope": "pinned local controls and orchestration inventory; not a fresh PR test",
+        "verdict": "PASS"
+      },
+      {
+        "mode": "dispatched-independent-verifier",
+        "name": "pressure",
+        "observed": "Controlled SQLITE_FULL had no false ACK; prior row survived; retry persisted once; DB integrity OK.",
+        "receiptSha256": "31c545ce9e47b6e61da4e6bc66fe2f0161a6eb012dde4bd73294410ed1953b61",
+        "scope": "owned SQLite page-budget control on frozen d4d2b6c, not PR7 behavior",
+        "verdict": "PASS"
+      },
+      {
+        "mode": "dispatched-independent-verifier",
+        "name": "interrupt",
+        "observed": "PASS: 10 real SIGKILL observations; both exact workers; 60 simultaneous identical invocations, 60 mixed invocations (30 conflicts), 10 distinct jobs, 2 disarmed controls.",
+        "receiptSha256": "f5dce974b045bcdfbaaee841a52c0d78f96cddff130868cdbaefb60fb5a1afa4",
+        "scope": "fresh owned controls on exact d4d2b6c / 93eec895 workers; not PR7 runtime",
+        "trials": 10,
+        "verdict": "PASS"
+      },
+      {
+        "head": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+        "mode": "adopted-existing-independent-receipt",
+        "name": "native",
+        "receiptSha256": "31368957464b890c50ae21575333238b3501450fdf133abd76f5fdc6c8d379a0",
+        "scope": "native fenced exact PR7 regression; only supplied named suites are claimed",
+        "suites": {
+          "native_final_prereqs.py": "NATIVE_FINAL_PREREQUISITES_ONLY",
+          "native_scratch.py": "NATIVE_DEFENSIVE_CONTROLS_ONLY",
+          "native_v22.py": "NATIVE_BEHAVIOR_ONLY"
+        },
+        "tree": "0f9c4e53c35caf5acb943d8906e50e3bc2491f38",
+        "verdict": "PASS"
+      },
+      {
+        "app": 12526,
+        "check": 156131294166,
+        "conditions": {
+          "new_duplicated_lines_density": "1.3",
+          "new_maintainability_rating": "1",
+          "new_reliability_rating": "1",
+          "new_security_hotspots_reviewed": "100.0",
+          "new_security_rating": "1"
+        },
+        "head": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+        "mode": "dispatched-independent-verifier",
+        "name": "sonar",
+        "observedAt": "2026-12-20T08:38:32.671+00:00",
+        "receiptSha256": "8f556080e0c2cfbc71d9e932cfa93614b70649bb9d96af2b40856f22e02d8150",
+        "reportedCodeSmells": 1,
+        "scope": "fresh exact PR #7 and GitHub + Sonar positive read-only observation",
+        "sourceDigests": {
+          "checkList": "4d1a6327525c08cfe9e4893ffa2fc1545c87c5d1988f97a5b673171fb29680c3",
+          "pr": "6d10e16cfb0e314087daf6cb9ff6b2bab2721bd048eee2aa279b77780e1c7884",
+          "sonarGate": "5ce0a34cca5b06e8830c511cb7fbbb7eb572478bcff30bb8c522ccc641476362",
+          "sonarPRs": "831c7c19c9ad2cf4cac177b8ec4aefa0e4d2c18892e12ba441f29f752be98e97"
+        },
+        "verdict": "PASS"
+      }
+    ]
+  }
+}

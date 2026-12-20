@@ -1,0 +1,207 @@
+{
+  "final_read_only_observation": {
+    "analysisDate": "2026-12-20T08:02:47+0000",
+    "candidateOrMergeApproval": false,
+    "checkedAt": "2026-12-20T08:34:02.453277+00:00",
+    "conditions": [
+      {
+        "actualValue": "1",
+        "comparator": "GT",
+        "errorThreshold": "1",
+        "metricKey": "new_reliability_rating",
+        "periodIndex": 1,
+        "status": "OK"
+      },
+      {
+        "actualValue": "1",
+        "comparator": "GT",
+        "errorThreshold": "1",
+        "metricKey": "new_security_rating",
+        "periodIndex": 1,
+        "status": "OK"
+      },
+      {
+        "actualValue": "1",
+        "comparator": "GT",
+        "errorThreshold": "1",
+        "metricKey": "new_maintainability_rating",
+        "periodIndex": 1,
+        "status": "OK"
+      },
+      {
+        "actualValue": "1.3",
+        "comparator": "GT",
+        "errorThreshold": "3",
+        "metricKey": "new_duplicated_lines_density",
+        "periodIndex": 1,
+        "status": "OK"
+      },
+      {
+        "actualValue": "100.0",
+        "comparator": "LT",
+        "errorThreshold": "100",
+        "metricKey": "new_security_hotspots_reviewed",
+        "periodIndex": 1,
+        "status": "OK"
+      }
+    ],
+    "draftOnly": true,
+    "ignoredConditions": false,
+    "numbers": {
+      "bugs": 0,
+      "codeSmells": 1,
+      "qualityGateStatus": "OK",
+      "vulnerabilities": 0
+    },
+    "readOnly": true,
+    "sourceSha": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+    "status": "PASS",
+    "trustedCheck": {
+      "app": 12526,
+      "completed_at": "2026-12-20T08:03:15Z",
+      "conclusion": "success",
+      "head_sha": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+      "id": 156131294166,
+      "status": "completed"
+    }
+  },
+  "metric_scope": "new code; historical percentages/issue counts are the recorded vendor observations, not live recomputations; check links are exact heads; no report was imported for coverage",
+  "open_at_final": [
+    {
+      "category": "nonblocking maintainability",
+      "line": 117,
+      "path": "docs/judges/reliability-expansion/integration-event-reconciler/reconcile.py",
+      "rule": "python:S9152"
+    }
+  ],
+  "series": [
+    {
+      "archived_check_projection": null,
+      "check": 156052820702,
+      "duplication_percent": 55.4,
+      "href": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156052820702",
+      "reported_issues": 19,
+      "revision": "9fec17171b1cd6fec4eb4344b14dc24d25432ddf",
+      "security_rating": "D"
+    },
+    {
+      "archived_check_projection": {
+        "app_id": 12526,
+        "completed_at": "2026-12-20T04:39:57Z",
+        "conclusion": "failure",
+        "head_sha": "cc6b6bf15bbb8ed5c82fcee731979e51c0df2373",
+        "html_url": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156076693166",
+        "id": 156076693166,
+        "status": "completed"
+      },
+      "check": 156076693166,
+      "duplication_percent": 44.4,
+      "href": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156076693166",
+      "reported_issues": 16,
+      "revision": "cc6b6bf15bbb8ed5c82fcee731979e51c0df2373",
+      "security_rating": "D"
+    },
+    {
+      "archived_check_projection": {
+        "app_id": 12526,
+        "completed_at": "2026-12-20T05:03:45Z",
+        "conclusion": "failure",
+        "head_sha": "07e684e6e8e3f98c83d608c3eb63a6a2c5841420",
+        "html_url": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156082893219",
+        "id": 156082893219,
+        "status": "completed"
+      },
+      "check": 156082893219,
+      "duplication_percent": 11.5,
+      "href": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156082893219",
+      "reported_issues": 16,
+      "revision": "07e684e6e8e3f98c83d608c3eb63a6a2c5841420",
+      "security_rating": "D"
+    },
+    {
+      "archived_check_projection": {
+        "app_id": 12526,
+        "completed_at": "2026-12-20T05:24:58Z",
+        "conclusion": "failure",
+        "head_sha": "a03631b817963f638a4309755ccb402c4582f043",
+        "html_url": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156088651159",
+        "id": 156088651159,
+        "status": "completed"
+      },
+      "check": 156088651159,
+      "duplication_percent": 1.7,
+      "href": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156088651159",
+      "reported_issues": 14,
+      "revision": "a03631b817963f638a4309755ccb402c4582f043",
+      "security_rating": "D"
+    },
+    {
+      "archived_check_projection": {
+        "app_id": 12526,
+        "completed_at": "2026-12-20T05:57:52Z",
+        "conclusion": "failure",
+        "head_sha": "7d1f13d0fc7953abfd57a508f74fe83fb887fcea",
+        "html_url": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156097181493",
+        "id": 156097181493,
+        "status": "completed"
+      },
+      "check": 156097181493,
+      "duplication_percent": 1.6,
+      "href": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156097181493",
+      "reported_issues": 9,
+      "revision": "7d1f13d0fc7953abfd57a508f74fe83fb887fcea",
+      "security_rating": "C"
+    },
+    {
+      "archived_check_projection": {
+        "app_id": 12526,
+        "completed_at": "2026-12-20T06:39:59Z",
+        "conclusion": "failure",
+        "head_sha": "b58745e410c752d4264acf2066c2fc2ca34ab395",
+        "html_url": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156108699377",
+        "id": 156108699377,
+        "status": "completed"
+      },
+      "check": 156108699377,
+      "duplication_percent": 1.4,
+      "href": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156108699377",
+      "reported_issues": 2,
+      "revision": "b58745e410c752d4264acf2066c2fc2ca34ab395",
+      "security_rating": "C"
+    },
+    {
+      "archived_check_projection": {
+        "app_id": 12526,
+        "completed_at": "2026-12-20T07:20:38Z",
+        "conclusion": "failure",
+        "head_sha": "fd261e3915c8f4f5847812deb5e3cdea6a5b4a78",
+        "html_url": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156119659438",
+        "id": 156119659438,
+        "status": "completed"
+      },
+      "check": 156119659438,
+      "duplication_percent": 1.4,
+      "href": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156119659438",
+      "reported_issues": 1,
+      "revision": "fd261e3915c8f4f5847812deb5e3cdea6a5b4a78",
+      "security_rating": "C"
+    },
+    {
+      "archived_check_projection": {
+        "app_id": 12526,
+        "completed_at": "2026-12-20T08:03:15Z",
+        "conclusion": "success",
+        "head_sha": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+        "html_url": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156131294166",
+        "id": 156131294166,
+        "status": "completed"
+      },
+      "check": 156131294166,
+      "duplication_percent": 1.3,
+      "href": "https://github.com/adarshnegii/night-shift-crash-paradox/runs/156131294166",
+      "reported_issues": 1,
+      "revision": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+      "security_rating": "A"
+    }
+  ]
+}

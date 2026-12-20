@@ -2,6 +2,10 @@
 
 Start with **the six-hour record** and **the frozen worker** to understand what qualified. Every exhibit after those two is a separate experiment, observation or replay, not part of those six hours. Nothing here authorizes a merge.
 
+**After the six-hour run** · [How PR #7 went from red to green](repair-record/README.md) · [Exact Sonar check](https://github.com/adarshnegii/night-shift-crash-paradox/runs/156131294166) · [Reproduce local coverage](repair-record/coverage/README.md)
+
+New-code duplication fell from 55.4% to 1.3% and security improved from D to A. One maintenance warning remained. This later draft is separate from the qualifying run.
+
 **Fast path (about 2–5 minutes after checkout):** verify [#1](#1-original-six-hour-execution), glance at the [exact sponsor check](#5-exact-terra-sonarcloud-check), then pick a runtime claim to reproduce. Times below are estimates; network downloads and first-time dependency installation vary. Python assertions must remain enabled.
 
 ### Setup once

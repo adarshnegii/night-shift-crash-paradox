@@ -4,6 +4,10 @@
 
 A worker saves an order, then crashes before saying it succeeded. When the caller retries, both the broken and repaired workers say `ACK`. Only the database shows the difference: two receipts for order A on the broken worker, one on the repair. A different order B with the same payload still gets its own receipt.
 
+**After the six-hour run** · [How PR #7 went from red to green](docs/judges/repair-record/README.md) · [Exact Sonar check](https://github.com/adarshnegii/night-shift-crash-paradox/runs/156131294166) · [Reproduce local coverage](docs/judges/repair-record/coverage/README.md)
+
+New-code duplication fell from 55.4% to 1.3% and security improved from D to A. One maintenance warning remained. This later draft is separate from the qualifying run.
+
 **Start here:** [Judge Evidence Index](docs/judges/evidence-index.md) · [Morning Report: public summary](#morning-report) · [Try a custom job](#try-a-custom-job) · [Google ADK comparison][adk] · [One-minute judge guide][guide] · [Six-hour case and resource log][run] · [Reproduce the crash and restart][replay] · [Complete evidence kit][kit]
 
 ## Morning Report

@@ -1,0 +1,101 @@
+{
+  "candidate": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+  "candidateSha256": "3ef174f80d0e120e6f024f3fb73ce391b8bc706569cdc0e6a1bd9fec4fd616dc",
+  "corrected": {
+    "attempts": [
+      {
+        "A": 2,
+        "B": 1,
+        "acks": [
+          false,
+          true,
+          true
+        ],
+        "exits": [
+          75,
+          0,
+          0
+        ],
+        "verdict": "fail",
+        "worker": "baseline"
+      },
+      {
+        "A": 1,
+        "B": 1,
+        "acks": [
+          false,
+          true,
+          true
+        ],
+        "exits": [
+          75,
+          0,
+          0
+        ],
+        "verdict": "pass",
+        "worker": "candidate"
+      }
+    ],
+    "previousFailureReachedNextAttempt": true,
+    "verified": true
+  },
+  "negative": {
+    "attempts": [
+      {
+        "A": 2,
+        "B": 1,
+        "acks": [
+          false,
+          true,
+          true
+        ],
+        "exits": [
+          75,
+          0,
+          0
+        ],
+        "verdict": "fail",
+        "worker": "baseline"
+      },
+      {
+        "A": 2,
+        "B": 1,
+        "acks": [
+          false,
+          true,
+          true
+        ],
+        "exits": [
+          75,
+          0,
+          0
+        ],
+        "verdict": "fail",
+        "worker": "baseline"
+      }
+    ],
+    "previousFailureReachedNextAttempt": true,
+    "verified": false
+  },
+  "node": "v24.22.3",
+  "omegaCore": "1.5.0",
+  "recovery": {
+    "effectsAfter": [
+      "investigate",
+      "verify"
+    ],
+    "effectsBefore": [
+      "investigate"
+    ],
+    "kill": "SIGKILL",
+    "resumeStatus": "succeeded",
+    "sameEvidenceId": true,
+    "savedFrontier": [
+      "verify"
+    ]
+  },
+  "schema": "crash-paradox.judges.public-keyless-replay/1",
+  "scope": "Separate public frozen-worker no-model replay; not the native PR7 rehearsal or qualifying execution.",
+  "sourceProjectionSha256": "1d52a30f8b8dd238e2efa54064ae2383c8b1168674f9cc9cfe30138e74d3968c",
+  "sourceScope": "Public keyless restart and independent verified-tree prototype only; not qualification, a new repair, production or integrated sponsor execution."
+}
