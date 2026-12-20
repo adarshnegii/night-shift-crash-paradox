@@ -47,6 +47,7 @@ jobs:
       PR_NUMBER: ${{ inputs.pr_number }}
       PILOT_RUN: ${{ inputs.pilot_run }}
       PILOT_ARTIFACT: ${{ inputs.pilot_artifact }}
+      REVIEWED_ANALYZER_SHA: ${{ vars.CP_REVIEWED_ANALYZER_SHA }}
       APPROVED_PILOT_SHA: ${{ vars.CP_APPROVED_PILOT_SHA }}
       SOURCE_DIR: ${{ github.workspace }}/source
     steps:
@@ -84,6 +85,8 @@ jobs:
         run: |
           set -euo pipefail
           bash control/.github/sonar/check-tree.sh
+          # Do not expose a credential until the exact tree and enabled analysis tools are reviewed.
+          test "$REVIEWED_ANALYZER_SHA" = "$EXPECTED_HEAD"
           bash control/.github/sonar/refresh-target.sh | diff - "$RUNNER_TEMP/sonar-target.json"
           curl -fsS --max-time 12 'https://sonarcloud.io/api/settings/values?component=adarshnegii_night-shift-crash-paradox&keys=sonar.autoscan.enabled' |
             jq -e '.settings|length==1 and .[0].key=="sonar.autoscan.enabled" and .[0].value=="false"'
