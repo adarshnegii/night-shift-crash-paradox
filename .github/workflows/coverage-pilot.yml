@@ -1,4 +1,4 @@
-name: Integrated Coverage Pilot (no Sonar credentials)
+name: Expanded Coverage Pilot (no Sonar credentials)
 on:
   push:
     branches: [pilot/coverage-only-20261220]
@@ -21,9 +21,19 @@ jobs:
           path: source
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 7efbe8692ec8aac4361d69670d903eed357f40a0
+          path: original
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 38779db500b03f9f1b0ff6b8b32ba73db147e503
+          path: pr7
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: '3.12.16'
+          python-version: '3.14.10'
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24.22.3'
@@ -37,17 +47,53 @@ jobs:
           python -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$RUNNER_TEMP/wheel" -r "$RUNNER_TEMP/coverage-pin.txt"
           npm ci --ignore-scripts --no-audit --no-fund
-      - name: Measure exact consolidated main
+      - name: Install and inspect the distribution sandbox without changing host policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          /usr/bin/bwrap --version
+          /usr/bin/prlimit --version
+          uname -srm
+          /usr/bin/python3 --version
+          cat /proc/sys/user/max_user_namespaces
+          if test -r /proc/sys/kernel/apparmor_restrict_unprivileged_userns; then
+            cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+          fi
+      - name: Verify isolation before measuring exact consolidated main
         working-directory: source
         shell: bash
         run: |
           set -euo pipefail
-          export PATH="$RUNNER_TEMP/venv/bin:$PATH"
+          w=$(mktemp -d /tmp/cp-pilot-home.XXXXXXXX)
+          trap 'rmdir "$w" 2>/dev/null || true' EXIT
           test "$(git rev-parse HEAD^{tree})" = 100210398bff2dcd47955fc994b12e6f9abe3fc7
-          bash ../controller/.github/coverage/phase6/measure.sh "$RUNNER_TEMP/reports" "$TARGET"
+          test "$(git -C ../original rev-parse HEAD)" = 7efbe8692ec8aac4361d69670d903eed357f40a0
+          test "$(git -C ../pr7 rev-parse HEAD)" = 38779db500b03f9f1b0ff6b8b32ba73db147e503
+          (cd ../original && sha256sum -c EVIDENCE-SHA256SUMS)
+          path="$RUNNER_TEMP/venv/bin:$PATH"
+          probe=docs/judges/reliability-expansion/adoption/screen/bench/isolation-probe.py
+          env -i HOME="$w" PATH="$path" LANG=C.UTF-8 python -IB "$probe" | tee "$RUNNER_TEMP/isolation-result.json"
+          jq -e '.ok == true and .network_namespace_distinct == true' "$RUNNER_TEMP/isolation-result.json"
+          reports="$RUNNER_TEMP/reports"
+          env -i HOME="$w" PATH="$path" LANG=C.UTF-8 bash ../controller/.github/coverage/phase62/measure.sh "$reports" "$TARGET" "$(realpath ../original)" "$(realpath ../pr7)"
+          env -i HOME="$w" PATH="$path" LANG=C.UTF-8 python -I ../controller/.github/coverage/phase62/inventory.py "$reports" "$TARGET" | diff - "$reports/inventory.json"
+          # Upload test-only outcomes, not environment metadata or raw transcripts.
+          jq '{decision,workerExecuted,cases:(.result.completed|length),providerRequests}' "$reports/adoption.json" > "$reports/adoption-summary.json"
+          jq '{decision,providerRequests}' "$reports/adoption-negative.json" > "$reports/adoption-negative-summary.json"
+          jq '{coordinatorSignal,localTestReservations,realModelCalls,realRepairReservationsConsumed,reviewDecision}' "$reports/dispatch.json" > "$reports/dispatch-summary.json"
+          rm "$reports/adoption.json" "$reports/adoption-negative.json" "$reports/dispatch.json"
+          python -VV > "$reports/versions.txt"
+          node --version >> "$reports/versions.txt"
+          /usr/bin/bwrap --version >> "$reports/versions.txt"
+          jq -n --arg source "$TARGET" --arg controller "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" '{source:$source,controller:$controller,run:$run,attempt:$attempt}' > "$reports/provenance.json"
+          (cd "$reports" && sha256sum *.xml *.info *.json *.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: integrated-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          name: expanded-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/reports
           if-no-files-found: error
           retention-days: 7
