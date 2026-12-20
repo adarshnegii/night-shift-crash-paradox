@@ -108,6 +108,7 @@ jobs:
             -Dsonar.organization=adarshnegii
             -Dsonar.projectKey=adarshnegii_night-shift-crash-paradox
             -Dsonar.buildString=${{ steps.target.outputs.head }}
+            -Dsonar.scm.revision=${{ steps.target.outputs.head }}
             -Dsonar.sources=.
             -Dsonar.tests=.
             -Dsonar.test.inclusions=**/test_*.py,**/*.test.mjs,**/*.test.js,**/*.test.cjs
@@ -130,6 +131,7 @@ jobs:
             -Dsonar.organization=adarshnegii
             -Dsonar.projectKey=adarshnegii_night-shift-crash-paradox
             -Dsonar.buildString=${{ steps.target.outputs.head }}
+            -Dsonar.scm.revision=${{ steps.target.outputs.head }}
             -Dsonar.pullrequest.key=${{ inputs.pr_number }}
             -Dsonar.pullrequest.branch=${{ steps.target.outputs.branch }}
             -Dsonar.pullrequest.base=main
