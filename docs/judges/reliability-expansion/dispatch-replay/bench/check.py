@@ -11,22 +11,10 @@ import tempfile
 from pathlib import Path
 from uuid import uuid4
 
-parser = argparse.ArgumentParser()
-parser.add_argument("source", type=Path)
-parser.add_argument("--sandbox", action="store_true")
-parser.add_argument("--reproduce", action="store_true")
-args = parser.parse_args()
-source = args.source.resolve()
-root = Path.cwd()
-os.environ["TMPDIR"] = str(root)
-db = root / "sample.db"
-a, b, c = [uuid4().hex for _ in range(3)]
-payload = "--after"
-results = []
 
-def invoke(*worker_args):
+def make_invoker(source, root, db, sandbox):
     # The verifier and assertions are never mounted inside the worker namespace.
-    if args.sandbox:
+    if sandbox:
         prefix = [
             "/usr/bin/prlimit", "--as=268435456", "--cpu=4", "--fsize=8388608",
             "--nofile=64", "--core=0", "--", "/usr/bin/bwrap", "--unshare-all",
@@ -40,13 +28,19 @@ def invoke(*worker_args):
         ]
     else:
         prefix = [sys.executable, "-B", str(source / "candidate.py"), str(db)]
-    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
-        proc = subprocess.run([*prefix,*worker_args], stdout=stdout, stderr=stderr,
-                              timeout=8, check=False)
-        stdout.seek(0); stderr.seek(0)
-        return subprocess.CompletedProcess([], proc.returncode, stdout.read(4097), stderr.read(4097))
 
-def reproduce():
+    def invoke(*worker_args):
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            proc = subprocess.run([*prefix, *worker_args], stdout=stdout, stderr=stderr,
+                                  timeout=8, check=False)
+            stdout.seek(0)
+            stderr.seek(0)
+            return subprocess.CompletedProcess([], proc.returncode, stdout.read(4097), stderr.read(4097))
+
+    return invoke
+
+
+def reproduce(invoke, db, a):
     first = invoke(a, "--crash")
     retry = invoke(a)
     with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as conn:
@@ -60,15 +54,13 @@ def reproduce():
         "retry_exit": 0, "retry_ack": True, "receipts_for_same_job": 2
     }, "failure": "Observed: first call exited 75 without ACK after commit; identical retry ACKed and a reopened SQLite database contained two receipts."}
 
-def expect(label, proc, code):
-    if proc.stderr or proc.returncode != code or proc.stdout != (b"ACK\n" if code == 0 else b""):
-        raise ValueError(f"{label}: expected exit {code} and {'ACK' if code == 0 else 'silence'}, got exit {proc.returncode}, stdout length {len(proc.stdout)}")
-    results.append(label)
 
-def rows(expected):
+def rows(db, expected):
     for item in (db, Path(str(db)+"-journal"), Path(str(db)+"-wal"), Path(str(db)+"-shm")):
-        try: mode=item.lstat().st_mode
-        except FileNotFoundError: continue
+        try:
+            mode = item.lstat().st_mode
+        except FileNotFoundError:
+            continue
         if not stat.S_ISREG(mode):
             raise ValueError("verifier refused a non-regular SQLite artifact")
     with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as conn:
@@ -85,21 +77,30 @@ def rows(expected):
                 )
             raise ValueError(f"expected {len(expected)} exact receipts, observed {len(actual)} with missing, extra or changed data")
 
-def check():
+
+def check(invoke, db, job_ids, results, calls_path):
+    a, b, c = job_ids
+    payload = "--after"
+
+    def expect(label, proc, code):
+        if proc.stderr or proc.returncode != code or proc.stdout != (b"ACK\n" if code == 0 else b""):
+            raise ValueError(f"{label}: expected exit {code} and {'ACK' if code == 0 else 'silence'}, got exit {proc.returncode}, stdout length {len(proc.stdout)}")
+        results.append(label)
+
     expect("missing payload", invoke(a), 2)
     expect("unknown fault", invoke(a, payload, "--other"), 2)
     expect("precommit", invoke(a, payload, "--before"), 75)
-    rows([])
+    rows(db, [])
     expect("postcommit", invoke(a, payload, "--after"), 75)
-    rows([(a, payload)])
+    rows(db, [(a, payload)])
     expect("flag as payload", invoke(a, payload), 0)
     expect("same content different ID", invoke(b, payload), 0)
     expect("conflict", invoke(a, "changed"), 65)
-    rows([(a, payload), (b, payload)])
+    rows(db, [(a, payload), (b, payload)])
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         for i, proc in enumerate(pool.map(lambda _: invoke(c, "--before"), range(6))):
             expect(f"concurrent {i}", proc, 0)
-    rows([(a, payload), (b, payload), (c, "--before")])
+    rows(db, [(a, payload), (b, payload), (c, "--before")])
 
     expect("existing identical with --before", invoke(a, payload, "--before"), 0)
     expect("existing identical with --after", invoke(a, payload, "--after"), 0)
@@ -111,23 +112,41 @@ def check():
         outputs = list(pool.map(lambda job: invoke(a, job[0], job[1]), jobs))
         for i, (job, proc) in enumerate(zip(jobs, outputs)):
             expect(f"mixed concurrent retry {i}", proc, job[2])
-    rows([(a, payload), (b, payload), (c, "--before")])
+    rows(db, [(a, payload), (b, payload), (c, "--before")])
 
     expected = [(a, payload), (b, payload), (c, "--before")]
-    for release, counts in json.loads((Path(__file__).resolve().parent/"calls.json").read_text()).items():
+    for release, counts in json.loads(calls_path.read_text()).items():
         for count in counts:
             job = uuid4().hex
             for _ in range(count):
                 expect(f"ADK {release} trace", invoke(job, "artifact"), 0)
             expected.append((job, "artifact"))
-            rows(expected)
+            rows(db, expected)
 
-try:
-    if args.reproduce:
-        print(json.dumps(reproduce()))
-        sys.exit(0)
-    check()
-except (ValueError, sqlite3.Error, subprocess.TimeoutExpired) as exc:
-    print(json.dumps(dict(ok=False, completed=results, failure=str(exc)[:250])))
-else:
-    print(json.dumps(dict(ok=True, completed=results)))
+
+def main(calls_path):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--sandbox", action="store_true")
+    parser.add_argument("--reproduce", action="store_true")
+    args = parser.parse_args()
+    source = args.source.resolve()
+    root = Path.cwd()
+    os.environ["TMPDIR"] = str(root)
+    db = root / "sample.db"
+    job_ids = [uuid4().hex for _ in range(3)]
+    results = []
+    invoke = make_invoker(source, root, db, args.sandbox)
+    try:
+        if args.reproduce:
+            print(json.dumps(reproduce(invoke, db, job_ids[0])))
+            return
+        check(invoke, db, job_ids, results, calls_path)
+    except (ValueError, sqlite3.Error, subprocess.TimeoutExpired) as exc:
+        print(json.dumps(dict(ok=False, completed=results, failure=str(exc)[:250])))
+    else:
+        print(json.dumps(dict(ok=True, completed=results)))
+
+
+if __name__ == "__main__":
+    main(Path(__file__).resolve().with_name("calls.json"))

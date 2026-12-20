@@ -1,7 +1,7 @@
 2486a5d88b172ab91ee5433eea3381b03309b9b39cf45f5be101d70e7af547d4  ./README.md
 f57150c7c2444a8f4d26126f5c0f4a0b6f2c99b7ed0a62478fe30af0c9fcbb09  ./adoption/LICENSE
 10496509d5b9df105bf0b7e59878eb7a9a1c6731274c34e3ca7aa1bf9f20b26a  ./adoption/README.md
-a6c44993557a94f9c7025dc817c6d1b5eb8f5547850cd4dfd3424e658b8adba7  ./adoption/SHA256SUMS
+2a9ac54556650dd1fd46e0d4ccfad492da4e2f12812c156af72924ff5020afc8  ./adoption/SHA256SUMS
 af4e8d75c395d48dd26d25ef686eb0a6f5680f6be1c509f86703f74e05034958  ./adoption/bundle/candidate.py
 1866a33df0291fe42fe716b1c1ea6e9348ddeec066c88e8890e015e45f9b8eb3  ./adoption/bundle/database.py
 2a1466a001fbc403c8d589a3f08cbd5902e7f66b6f9b4633e7dc62ac8910f54d  ./adoption/bundle/manifest.json
@@ -9,14 +9,14 @@ af4e8d75c395d48dd26d25ef686eb0a6f5680f6be1c509f86703f74e05034958  ./adoption/bun
 3b05f64f2ded7abea95c8c4f218458ef2d5e5dd32e695cf8b739898b22471a53  ./adoption/observed/native.json
 2acc121e008ac6ea12c5b2b3f5e1b54421e62865ddc4134f2461abbea4616930  ./adoption/screen/admit_worker.py
 d8def24aeeeaaf72c7f303da1fa64b960473e0c9617bdafd1acf5e9d720b2fa1  ./adoption/screen/bench/calls.json
-5ef62d762d7f2775470708a1e8e70fbea43e816ce46949dcfba375236b18194f  ./adoption/screen/bench/check.py
+0730d258e063e92131c40de19401821450b94c542b0a3c48e390f60e2c6290c8  ./adoption/screen/bench/check.py
 74347d865aba8a6861eadeac27407728f3514ad9f39e018c4153e75cd4034d6c  ./adoption/screen/bench/isolation-probe.py
 2998c0adf4c417c7141f01c043be38ebf9c8ad6e9139e116d1611e32dc197544  ./adoption/screen/bench/verify.py
 1866a33df0291fe42fe716b1c1ea6e9348ddeec066c88e8890e015e45f9b8eb3  ./adoption/screen/database.py
 f57150c7c2444a8f4d26126f5c0f4a0b6f2c99b7ed0a62478fe30af0c9fcbb09  ./dispatch-replay/LICENSE
 136cf9988cdad27f9844fad2a65fe8e871fb698bcafaced0614d12762536aeae  ./dispatch-replay/OFFLINE-DISPATCH.md
 d8def24aeeeaaf72c7f303da1fa64b960473e0c9617bdafd1acf5e9d720b2fa1  ./dispatch-replay/bench/calls.json
-5ef62d762d7f2775470708a1e8e70fbea43e816ce46949dcfba375236b18194f  ./dispatch-replay/bench/check.py
+712aee78ebf6ae47a66e193275a2e502ca7d54527505a3446e65e33cb6b5dac6  ./dispatch-replay/bench/check.py
 89ba8ffc2669b44ea9acf24d7d4bfd24b1e8a67664638dbaa998b6517f078c3c  ./dispatch-replay/bench/local-dispatch-witness.py
 1b8b7a6e140248a9867377d1c7528d027b6e426b20a4f833f731c667dc7fccbc  ./dispatch-replay/bench/request-budget.py
 2998c0adf4c417c7141f01c043be38ebf9c8ad6e9139e116d1611e32dc197544  ./dispatch-replay/bench/verify.py
