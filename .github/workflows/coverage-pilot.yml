@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   measure:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 8
     env:
       TARGET: adf225eda5e2f9700b3704b165f259732c6875fb
@@ -56,6 +56,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends bubblewrap
           fi
           /usr/bin/bwrap --version
+          test ! -u /usr/bin/bwrap
           /usr/bin/prlimit --version
           uname -srm
           /usr/bin/python3 --version
@@ -89,6 +90,7 @@ jobs:
           python -VV > "$reports/versions.txt"
           node --version >> "$reports/versions.txt"
           /usr/bin/bwrap --version >> "$reports/versions.txt"
+          test ! -u /usr/bin/bwrap
           jq -n --arg source "$TARGET" --arg controller "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" '{source:$source,controller:$controller,run:$run,attempt:$attempt}' > "$reports/provenance.json"
           (cd "$reports" && sha256sum *.xml *.info *.json *.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
