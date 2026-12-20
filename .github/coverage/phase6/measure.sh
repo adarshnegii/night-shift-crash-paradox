@@ -35,7 +35,13 @@ python -m coverage run -m unittest discover -s "$b/strict-local-gate" -p test_pr
 python -m coverage run docs/judges/repair-record/verify.py
 python -m coverage combine "$tmp"
 python -m coverage xml -o "$out/coverage.xml"
-node --test --experimental-test-coverage --test-coverage-exclude='**/*.test.mjs' --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination="$out/lcov.info" sonar-gate.test.mjs "$runner/omega-restart.test.mjs"
+includes=()
+while IFS= read -r -d "" source; do
+  case "$source" in *.test.mjs|*.test.js|*.test.cjs) continue;; esac
+  includes+=("--test-coverage-include=$source")
+done < <(git ls-files -z -- "*.mjs" "*.js" "*.cjs")
+(( ${#includes[@]} > 0 ))
+node --test --experimental-test-coverage "${includes[@]}" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination="$out/lcov.info" sonar-gate.test.mjs "$runner/omega-restart.test.mjs"
 test -z "$(git status --porcelain --untracked-files=all)"
 python -I "$runner/inventory.py" "$out" "$expected" > "$out/inventory.json"
 (cd "$out" && sha256sum coverage.xml lcov.info inventory.json > SHA256SUMS && sha256sum -c SHA256SUMS)
