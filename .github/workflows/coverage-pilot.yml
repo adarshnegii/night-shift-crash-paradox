@@ -1,41 +1,53 @@
-name: Coverage pilot (no Sonar credentials)
+name: Integrated Coverage Pilot (no Sonar credentials)
 on:
   push:
     branches: [pilot/coverage-only-20261220]
 permissions:
   contents: read
 jobs:
-  coverage:
+  measure:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 8
+    env:
+      TARGET: adf225eda5e2f9700b3704b165f259732c6875fb
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.TARGET }}
+          path: source
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
-          node-version: '24'
-      - name: Install pinned measurement dependency
+          node-version: '24.22.3'
+      - name: Install hash-pinned Coverage.py and lockfile Omega SDK
+        working-directory: source
         shell: bash
         run: |
           set -euo pipefail
           printf '%s\n' 'coverage==7.18.0 --hash=sha256:b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185' > "$RUNNER_TEMP/coverage-pin.txt"
           python -m pip download --require-hashes --only-binary=:all: --no-deps --platform any -r "$RUNNER_TEMP/coverage-pin.txt" --dest "$RUNNER_TEMP/wheel"
-          python -m venv "$RUNNER_TEMP/coverage-venv"
-          "$RUNNER_TEMP/coverage-venv/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$RUNNER_TEMP/wheel" -r "$RUNNER_TEMP/coverage-pin.txt"
-      - name: Measure the three pinned trees
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --no-index --no-deps --require-hashes --find-links "$RUNNER_TEMP/wheel" -r "$RUNNER_TEMP/coverage-pin.txt"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Measure exact consolidated main
+        working-directory: source
         shell: bash
         run: |
           set -euo pipefail
-          export PATH="$RUNNER_TEMP/coverage-venv/bin:$PATH"
-          bash .github/coverage/pilot.sh "$RUNNER_TEMP/cp-reports"
+          export PATH="$RUNNER_TEMP/venv/bin:$PATH"
+          test "$(git rev-parse HEAD^{tree})" = 100210398bff2dcd47955fc994b12e6f9abe3fc7
+          bash ../controller/.github/coverage/phase6/measure.sh "$RUNNER_TEMP/reports" "$TARGET"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: coverage-pilot-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/cp-reports
+          name: integrated-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reports
           if-no-files-found: error
-          retention-days: 5
+          retention-days: 7
