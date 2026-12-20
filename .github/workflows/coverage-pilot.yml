@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 8
     env:
-      TARGET: 1cdda24e050627b396e55483bef3179d884df9c8
+      TARGET: 90ceb92bc749f6ec0cc776cf5221e24ef1427eb6
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -91,7 +91,7 @@ jobs:
           set -euo pipefail
           w=$(mktemp -d /tmp/cp-pilot-home.XXXXXXXX)
           trap 'rmdir "$w" 2>/dev/null || true' EXIT
-          test "$(git rev-parse HEAD^{tree})" = 9b462690b8268503c089d72d1c26e78f2513dc7b
+          test "$(git rev-parse HEAD^{tree})" = 65d96cb2a99fb1b39867b87804400e64c3b07d23
           test "$(git -C ../original rev-parse HEAD)" = 7efbe8692ec8aac4361d69670d903eed357f40a0
           test "$(git -C ../pr7 rev-parse HEAD)" = 38779db500b03f9f1b0ff6b8b32ba73db147e503
           (cd ../original && sha256sum -c EVIDENCE-SHA256SUMS)
