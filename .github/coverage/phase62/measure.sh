@@ -52,6 +52,16 @@ if [[ -f .github/sonar/test_target.py ]]; then
   COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run -m unittest discover -s .github/sonar -p test_target.py -v
 fi
 COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run "$runner/test_validator_admission.py" -v
+if [[ -n ${CP_REVIEWED_TARGET_TESTS:-} ]]; then
+  COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run "$runner/replay_target_tests.py" "$CP_REVIEWED_TARGET_TESTS"
+  # Instrument the existing trusted controllers only; worker isolation and assertions stay unchanged.
+  baseline=$(COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run "$dispatch/bench/verify.py" "$PWD/fixture.py" --sandbox --reproduce)
+  jq -e '.ok==false and .reproduced==true and .evidence=={commit_then_crash_exit:75,crash_ack:false,retry_exit:0,retry_ack:true,receipts_for_same_job:2}' <<<"$baseline" > /dev/null
+  printf '%s\n' "$baseline" | jq '{reproduced,evidence}' > "$out/traced-baseline.json"
+  fixed=$(COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run "$adoption/screen/bench/verify.py" "$PWD/$adoption/bundle/candidate.py" --sandbox)
+  jq -e '.ok==true and (.completed|length)==36' <<<"$fixed" > /dev/null
+  printf '%s\n' "$fixed" | jq '{ok,completed}' > "$out/traced-verifier.json"
+fi
 python -m coverage combine "$tmp"
 python -m coverage xml -o "$out/coverage.xml"
 includes=()

@@ -1,30 +1,21 @@
-name: Exact pull request coverage validation (no Sonar credentials)
+name: Main new-code coverage rehearsal (no Sonar credentials)
 on:
   push:
     branches: [pilot/coverage-only-20261220]
 permissions:
   contents: read
   actions: read
-  pull-requests: read
 jobs:
   measure:
     runs-on: ubuntu-22.04
     timeout-minutes: 8
     env:
-      TARGET: b9c4268991a0e5a1c8f8b77e90959ec27b1430fc
-      BASE: 1cdda24e050627b396e55483bef3179d884df9c8
-      TREE: b5e41c484a91e2c104f982a500a88cf50f22504c
-      PR_NUMBER: '10'
+      TARGET: 1cdda24e050627b396e55483bef3179d884df9c8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           path: controller
           persist-credentials: false
-      - name: Resolve approved exact target
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: bash controller/.github/coverage/phase62/resolve-producer.sh > "$RUNNER_TEMP/source-target.json"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ env.TARGET }}
@@ -46,6 +37,11 @@ jobs:
           ref: adf225eda5e2f9700b3704b165f259732c6875fb
           path: validator-fixture-source
           fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: b9c4268991a0e5a1c8f8b77e90959ec27b1430fc
+          path: reviewed-target-tests
           persist-credentials: false
       - name: Download the exact earlier hosted archive as test data
         env:
@@ -95,8 +91,7 @@ jobs:
           set -euo pipefail
           w=$(mktemp -d /tmp/cp-pilot-home.XXXXXXXX)
           trap 'rmdir "$w" 2>/dev/null || true' EXIT
-          test "$(git rev-parse HEAD^{tree})" = "$TREE"
-          git merge-base --is-ancestor "$BASE" "$TARGET"
+          test "$(git rev-parse HEAD^{tree})" = 9b462690b8268503c089d72d1c26e78f2513dc7b
           test "$(git -C ../original rev-parse HEAD)" = 7efbe8692ec8aac4361d69670d903eed357f40a0
           test "$(git -C ../pr7 rev-parse HEAD)" = 38779db500b03f9f1b0ff6b8b32ba73db147e503
           (cd ../original && sha256sum -c EVIDENCE-SHA256SUMS)
@@ -105,8 +100,13 @@ jobs:
           env -i HOME="$w" PATH="$path" LANG=C.UTF-8 python -IB "$probe" | tee "$RUNNER_TEMP/isolation-result.json"
           jq -e '.ok == true and .network_namespace_distinct == true' "$RUNNER_TEMP/isolation-result.json"
           reports="$RUNNER_TEMP/reports"
-          env -i HOME="$w" PATH="$path" LANG=C.UTF-8 CP_VALIDATOR_FIXTURE="$(realpath ../validator-fixture-source)" CP_VALIDATOR_ARCHIVE="$RUNNER_TEMP/validator-fixture.zip" bash ../controller/.github/coverage/phase62/measure.sh "$reports" "$TARGET" "$(realpath ../original)" "$(realpath ../pr7)"
+          env -i HOME="$w" PATH="$path" LANG=C.UTF-8 CP_VALIDATOR_FIXTURE="$(realpath ../validator-fixture-source)" CP_VALIDATOR_ARCHIVE="$RUNNER_TEMP/validator-fixture.zip" CP_REVIEWED_TARGET_TESTS="$(realpath ../reviewed-target-tests/.github/sonar/test_target.py)" bash ../controller/.github/coverage/phase62/measure.sh "$reports" "$TARGET" "$(realpath ../original)" "$(realpath ../pr7)"
           env -i HOME="$w" PATH="$path" LANG=C.UTF-8 python -I ../controller/.github/coverage/phase62/inventory.py "$reports" "$TARGET" | diff - "$reports/inventory.json"
+          supplementary="$RUNNER_TEMP/new-code-review"
+          mkdir -m 700 "$supplementary"
+          mv "$reports"/traced-{baseline,verifier}.json "$supplementary/"
+          python -I ../controller/.github/coverage/phase62/new_code_proxy.py "$reports" "$TARGET" > "$supplementary/new-code-proxy.json"
+          (cd "$supplementary" && sha256sum *.json > SHA256SUMS)
           # Upload test-only outcomes, not environment metadata or raw transcripts.
           jq '{decision,workerExecuted,cases:(.result.completed|length),providerRequests}' "$reports/adoption.json" > "$reports/adoption-summary.json"
           jq '{decision,providerRequests}' "$reports/adoption-negative.json" > "$reports/adoption-negative-summary.json"
@@ -116,16 +116,17 @@ jobs:
           node --version >> "$reports/versions.txt"
           /usr/bin/bwrap --version >> "$reports/versions.txt"
           test ! -u /usr/bin/bwrap
-          python -I ../controller/.github/coverage/phase62/provenance.py "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" < "$RUNNER_TEMP/source-target.json" > "$reports/provenance.json"
+          jq -n --arg source "$TARGET" --arg controller "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" '{source:$source,controller:$controller,run:$run,attempt:$attempt}' > "$reports/provenance.json"
           (cd "$reports" && sha256sum *.xml *.info *.json *.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - name: Recheck the measured exact target before upload
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: bash controller/.github/coverage/phase62/resolve-producer.sh | diff - "$RUNNER_TEMP/source-target.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: expanded-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/reports
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: new-code-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/new-code-review
           if-no-files-found: error
           retention-days: 7
