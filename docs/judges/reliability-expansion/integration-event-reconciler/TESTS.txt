@@ -1,0 +1,13 @@
+test_cli_event_restart_show (test_reconcile.Checks.test_cli_event_restart_show) ... ok
+test_delivered_sonar_success_never_trusted (test_reconcile.Checks.test_delivered_sonar_success_never_trusted) ... ok
+test_duplicate_restart_idempotent_conflict_not_accepted (test_reconcile.Checks.test_duplicate_restart_idempotent_conflict_not_accepted) ... ok
+test_negative_read_decisions (test_reconcile.Checks.test_negative_read_decisions) ... ok
+test_new_notice_beats_in_flight_observation (test_reconcile.Checks.test_new_notice_beats_in_flight_observation) ... ok
+test_positive_is_never_merge_or_writable_status (test_reconcile.Checks.test_positive_is_never_merge_or_writable_status) ... ok
+test_same_generation_later_refresh_holds (test_reconcile.Checks.test_same_generation_later_refresh_holds) ... ok
+test_unsupported_targets_fail_without_external_read (test_reconcile.Checks.test_unsupported_targets_fail_without_external_read) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.182s
+
+OK

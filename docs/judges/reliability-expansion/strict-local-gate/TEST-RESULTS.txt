@@ -1,0 +1,11 @@
+test_draft_quality_review_not_local_admission (__main__.Receiver.test_draft_quality_review_not_local_admission) ... ok
+test_expired_and_future_observation (__main__.Receiver.test_expired_and_future_observation) ... ok
+test_positive_and_explicit_nonpositive (__main__.Receiver.test_positive_and_explicit_nonpositive) ... ok
+test_real_git_receive (__main__.Receiver.test_real_git_receive) ... ok
+test_shipped_entry_refuses_missing_policy_before_external_read (__main__.Receiver.test_shipped_entry_refuses_missing_policy_before_external_read) ... ok
+test_wrong_ref_sha_or_atomic_multi_update (__main__.Receiver.test_wrong_ref_sha_or_atomic_multi_update) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.616s
+
+OK

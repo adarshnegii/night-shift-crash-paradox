@@ -1,0 +1,8 @@
+{
+  "transport": "none",
+  "providerRequests": 0,
+  "mergeAuthority": false,
+  "sonar": "not run",
+  "decision": "UNSUPPORTED",
+  "reason": "manifest differs from separately reviewed digest"
+}
