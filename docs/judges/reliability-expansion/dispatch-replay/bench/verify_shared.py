@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import shutil
 import stat
+import subprocess
 import tempfile
 
 
@@ -32,6 +33,14 @@ def private_directory(path):
         raise PermissionError("expected a private controller directory")
 
 
+def outside_mounts(path, *mounts):
+    # Compare directory identities as well as resolving any path aliases.
+    path = path.resolve(strict=True)
+    for ancestor in (path, *path.parents):
+        if any(ancestor.samefile(mount) for mount in mounts):
+            raise PermissionError("unexpected overlap with a worker mount")
+
+
 def scratch_parent():
     # Never let tempfile search TMPDIR, shared directories or the process cwd.
     home = Path.home()
@@ -50,8 +59,9 @@ def scratch_parent():
 
 
 @contextmanager
-def scratch(prefix):
+def scratch(prefix, *, outside=()):
     parent = scratch_parent()
+    outside_mounts(parent, Path("/usr"), *outside)
     with tempfile.TemporaryDirectory(prefix=prefix, dir=parent) as name:
         root = Path(name)
         if root.parent != parent:
@@ -71,6 +81,43 @@ def private_file(info, links):
     if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
             or stat.S_IMODE(info.st_mode) != 0o600 or info.st_nlink != links):
         raise PermissionError("expected a private controller file")
+
+
+def run_captured(argv, storage, *, timeout, env=None):
+    # Only the two unlinked descriptors cross the boundary, not their directory.
+    private_directory(storage)
+    if env is None:
+        env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
+    with tempfile.TemporaryFile(mode="w+b", dir=storage) as stdout, \
+            tempfile.TemporaryFile(mode="w+b", dir=storage) as stderr:
+        for stream in (stdout, stderr):
+            private_file(os.fstat(stream.fileno()), 0)
+        proc = subprocess.run(argv, stdout=stdout, stderr=stderr, env=env,
+                              timeout=timeout, check=False)
+        for stream in (stdout, stderr):
+            private_file(os.fstat(stream.fileno()), 0)
+            stream.seek(0)
+        return subprocess.CompletedProcess([], proc.returncode, stdout.read(4097), stderr.read(4097))
+
+
+def sandbox_prefix(source, work):
+    private_directory(source)
+    private_directory(work)
+    outside_mounts(source, work, Path("/usr"))
+    outside_mounts(work, source, Path("/usr"))
+    outside_mounts(Path(__file__), source, work, Path("/usr"))
+    # database.py pins receipts to tempfile.gettempdir(). Only the child gets
+    # that store as TMPDIR; HOME is a new private tmpfs on every bwrap launch.
+    return [
+        "/usr/bin/prlimit", "--as=268435456", "--cpu=4", "--fsize=8388608",
+        "--nofile=64", "--core=0", "--", "/usr/bin/bwrap", "--unshare-all",
+        "--die-with-parent", "--new-session", "--ro-bind", "/usr", "/usr",
+        "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
+        "--dev", "/dev", "--proc", "/proc", "--perms", "0700", "--tmpfs", "/scratch",
+        "--ro-bind", str(source), "/src", "--bind", str(work), "/work",
+        "--chdir", "/work", "--clearenv", "--setenv", "PATH", "/usr/bin",
+        "--setenv", "TMPDIR", "/work", "--setenv", "HOME", "/scratch",
+    ]
 
 
 def read_input(path, maximum=65536, *, private=False):

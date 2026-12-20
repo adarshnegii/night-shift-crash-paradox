@@ -2,40 +2,35 @@
 import argparse
 import concurrent.futures
 import json
-import os
+from pathlib import Path
+from runpy import run_path
 import sqlite3
 import stat
 import subprocess
 import sys
-import tempfile
-from pathlib import Path
 from uuid import uuid4
 
 
-def make_invoker(source, root, db, sandbox):
+BENCH = Path(__file__).resolve().parent
+support = run_path(str(BENCH / "verify_shared.py"))
+
+
+def make_invoker(source, root, db, sandbox, capture):
     # The verifier and assertions are never mounted inside the worker namespace.
+    support["outside_mounts"](capture, source, root, Path("/usr"))
     if sandbox:
-        prefix = [
-            "/usr/bin/prlimit", "--as=268435456", "--cpu=4", "--fsize=8388608",
-            "--nofile=64", "--core=0", "--", "/usr/bin/bwrap", "--unshare-all",
-            "--die-with-parent", "--new-session", "--ro-bind", "/usr", "/usr",
-            "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
-            "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
-            "--ro-bind", str(source), "/src", "--bind", str(root), "/work",
-            "--chdir", "/work", "--clearenv", "--setenv", "PATH", "/usr/bin",
-            "--setenv", "TMPDIR", "/work", "--setenv", "HOME", "/tmp",
-            "/usr/bin/python3", "-B", "/src/candidate.py", "/work/sample.db",
-        ]
+        prefix = [*support["sandbox_prefix"](source, root),
+                  "/usr/bin/python3", "-B", "/src/candidate.py", "/work/sample.db"]
+        env = None  # The shared launcher clears the environment inside bwrap.
     else:
+        # Only pinned originals take this path. Keep the database setting local
+        # to the child, never the controller or its concurrent capture calls.
         prefix = [sys.executable, "-B", str(source / "candidate.py"), str(db)]
+        env = {"PATH": "/usr/bin:/bin", "TMPDIR": str(root), "HOME": str(Path.home()),
+               "LC_ALL": "C", "PYTHONDONTWRITEBYTECODE": "1"}
 
     def invoke(*worker_args):
-        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
-            proc = subprocess.run([*prefix, *worker_args], stdout=stdout, stderr=stderr,
-                                  timeout=8, check=False)
-            stdout.seek(0)
-            stderr.seek(0)
-            return subprocess.CompletedProcess([], proc.returncode, stdout.read(4097), stderr.read(4097))
+        return support["run_captured"]([*prefix, *worker_args], capture, timeout=8, env=env)
 
     return invoke
 
@@ -132,21 +127,32 @@ def main(calls_path):
     args = parser.parse_args()
     source = args.source.resolve()
     root = Path.cwd()
-    os.environ["TMPDIR"] = str(root)
     db = root / "sample.db"
     job_ids = [uuid4().hex for _ in range(3)]
     results = []
-    invoke = make_invoker(source, root, db, args.sandbox)
-    try:
-        if args.reproduce:
-            print(json.dumps(reproduce(invoke, db, job_ids[0])))
-            return
-        check(invoke, db, job_ids, results, calls_path)
-    except (ValueError, sqlite3.Error, subprocess.TimeoutExpired) as exc:
-        print(json.dumps(dict(ok=False, completed=results, failure=str(exc)[:250])))
-    else:
-        print(json.dumps(dict(ok=True, completed=results)))
+    # Apply verify.py's input policy even when check.py is invoked directly.
+    worker = support["read_input"](source / "candidate.py")
+    helper = support["read_input"](source / "database.py")
+    sandbox = support["sandbox_required"](worker, helper, args.sandbox, args.reproduce)
+    support["outside_mounts"](calls_path, source, root, Path("/usr"))
+    with support["scratch"]("receipt-check-", outside=(source, root)) as controller:
+        capture = support["subdirectory"](controller, "capture")
+        if not sandbox:
+            # Run exactly the approved bytes, not an import tree supplied by a caller.
+            source = support["subdirectory"](controller, "source")
+            support["stage"](source, "candidate.py", worker)
+            support["stage"](source, "database.py", helper)
+        invoke = make_invoker(source, root, db, sandbox, capture)
+        try:
+            if args.reproduce:
+                print(json.dumps(reproduce(invoke, db, job_ids[0])))
+                return
+            check(invoke, db, job_ids, results, calls_path)
+        except (ValueError, sqlite3.Error, subprocess.TimeoutExpired) as exc:
+            print(json.dumps(dict(ok=False, completed=results, failure=str(exc)[:250])))
+        else:
+            print(json.dumps(dict(ok=True, completed=results)))
 
 
 if __name__ == "__main__":
-    main(Path(__file__).resolve().with_name("calls.json"))
+    main(BENCH / "calls.json")
