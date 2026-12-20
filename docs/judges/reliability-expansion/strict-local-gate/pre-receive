@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+hooks=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec /usr/bin/python3 -I -B "$hooks/enforce.py" --policy "$hooks/target.json"

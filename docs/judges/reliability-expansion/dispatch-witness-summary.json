@@ -1,0 +1,39 @@
+{
+  "scope": "Offline test transport only; no Tirion or provider inference or real budget access.",
+  "coordinator": "actual Omega",
+  "coordinatorSignal": "SIGKILL",
+  "coordinatorReturnCode": -9,
+  "killUTC": "2026-12-20T02:45:47.244265+00:00",
+  "acceptedByLocalReceiver": true,
+  "unfinishedAtKill": true,
+  "concurrentResumes": 2,
+  "afterCompletionResumes": 1,
+  "resumeDecisions": [
+    {
+      "decision": "HOLD",
+      "reason": "HOLD: incomplete delegate1 after restart",
+      "mergeAuthority": false
+    },
+    {
+      "decision": "HOLD",
+      "reason": "HOLD: incomplete delegate1 after restart",
+      "mergeAuthority": false
+    },
+    {
+      "decision": "HOLD",
+      "reason": "HOLD: incomplete delegate1 after restart",
+      "mergeAuthority": false
+    }
+  ],
+  "localTestReservations": 1,
+  "realRepairReservationsConsumed": 0,
+  "realModelCalls": 0,
+  "stages": [
+    "investigate:start",
+    "investigate:done",
+    "preflight:start",
+    "preflight:done",
+    "delegate1:start"
+  ],
+  "reviewDecision": "HOLD"
+}

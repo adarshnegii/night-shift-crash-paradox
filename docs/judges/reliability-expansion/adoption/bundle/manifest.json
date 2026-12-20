@@ -1,0 +1,7 @@
+{
+  "helperSha256": "1866a33df0291fe42fe716b1c1ea6e9348ddeec066c88e8890e015e45f9b8eb3",
+  "label": "Inbox event view example",
+  "protocol": "sqlite-receipt-cli-v1",
+  "version": 1,
+  "workerSha256": "af4e8d75c395d48dd26d25ef686eb0a6f5680f6be1c509f86703f74e05034958"
+}
