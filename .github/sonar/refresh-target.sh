@@ -12,9 +12,9 @@ if [[ $p != 0 ]]; then details=$(timeout 20 gh api "$root/pulls/$p"); fi
 result=$(python3 -I "$source_file" --main "$main" --head "$EXPECTED_HEAD" --base "$EXPECTED_BASE" --pr "$p" <<<"$details")
 branch=$(jq -er .branch <<<"$result")
 ref=$(timeout 20 git ls-remote --exit-code https://github.com/adarshnegii/night-shift-crash-paradox "refs/heads/$branch" | cut -f1)
-test "$ref" = "$EXPECTED_HEAD"
+[[ "$ref" = "$EXPECTED_HEAD" ]]
 if [[ $p != 0 ]]; then
   ref=$(timeout 20 git ls-remote --exit-code https://github.com/adarshnegii/night-shift-crash-paradox "refs/pull/$p/head" | cut -f1)
-  test "$ref" = "$EXPECTED_HEAD"
+  [[ "$ref" = "$EXPECTED_HEAD" ]]
 fi
 printf '%s\n' "$result"

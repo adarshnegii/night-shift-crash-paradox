@@ -19,8 +19,13 @@ artifact=$(timeout 20 gh api "$root/actions/runs/$PILOT_RUN/artifacts")
 digest=$(jq -er --arg a "$PILOT_ARTIFACT" --arg key "expanded-coverage-$PILOT_RUN-$attempt" '
  [.artifacts[] | select((.id|tostring)==$a and .name==$key and .expired==false and .size_in_bytes<=2000000)] |
  select(length==1) | .[0].digest | select(test("^sha256:[a-f0-9]{64}$")) | sub("^sha256:";"")' <<<"$artifact")
-work=$(mktemp -d "$RUNNER_TEMP/cp-scan.XXXXXXXX")
+work="$RUNNER_TEMP/sonar-admission"
+mkdir -m700 "$work"
+cp "$RUNNER_TEMP/sonar-target.json" "$work/target.json"
 timeout 30 gh api "$root/actions/artifacts/$PILOT_ARTIFACT/zip" > "$work/reports.zip"
-python3 -I "$control/validate_coverage.py" --target "$RUNNER_TEMP/sonar-target.json" --repo "$SOURCE_DIR" --archive "$work/reports.zip" \
-  --digest "$digest" --source "$EXPECTED_HEAD" --controller "$APPROVED_PILOT_SHA" --run "$PILOT_RUN" --attempt "$attempt" --output "$RUNNER_TEMP/admitted-coverage"
+(
+  cd "$work"
+  python3 -I "$control/validate_coverage.py" --use-target --repo "$SOURCE_DIR" \
+    --digest "$digest" --source "$EXPECTED_HEAD" --controller "$APPROVED_PILOT_SHA" --run "$PILOT_RUN" --attempt "$attempt" --emit
+)
 bash "$control/refresh-target.sh" | diff - "$RUNNER_TEMP/sonar-target.json"

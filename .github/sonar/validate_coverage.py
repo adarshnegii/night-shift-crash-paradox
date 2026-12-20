@@ -1,7 +1,9 @@
 """Fail-closed review-only Sonar coverage admission. No credentials, network, or test execution."""
 import argparse
 import hashlib
+from io import BytesIO
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -29,10 +31,20 @@ def parse_json(raw):
         return out
     return json.loads(raw, object_pairs_hook=pairs)
 
-def archive(path, digest):
-    need(path.is_file() and path.stat().st_size <= MAX, "invalid archive size")
-    need(re.fullmatch(r"[0-9a-f]{64}",digest) and hashlib.sha256(path.read_bytes()).hexdigest() == digest, "archive digest mismatch")
-    with ZipFile(path) as z:
+def control_dir():
+    info = Path(".").stat()
+    need(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode)==0o700,
+         "work from a new, private admission directory")
+
+def archive(digest):
+    path = Path("reports.zip")
+    info = path.lstat()
+    need(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= MAX, "invalid archive file")
+    with path.open("rb") as stream:
+        raw=stream.read(MAX+1)
+    need(len(raw)==info.st_size and len(raw)<=MAX, "invalid archive size")
+    need(re.fullmatch(r"[0-9a-f]{64}",digest) and hashlib.sha256(raw).hexdigest() == digest, "archive digest mismatch")
+    with ZipFile(BytesIO(raw)) as z:
         infos = z.infolist()
         need(len(infos) == len(FILES) and {f.filename for f in infos} == FILES, "unexpected ZIP inventory")
         need(sum(f.file_size for f in infos) <= MAX, "uncompressed limit")
@@ -131,17 +143,21 @@ def js_report(raw, paths):
     return totals
 
 def validate(a):
+    control_dir()
     repo=a.repo.resolve(strict=True)
     need(re.fullmatch(r"[0-9a-f]{40}",a.source) and re.fullmatch(r"[0-9a-f]{40}",a.controller), "invalid SHA")
     need(a.run.isdecimal() and a.attempt.isdecimal(), "invalid workflow identity")
     need(git(repo,"rev-parse","HEAD").decode().strip() == a.source, "source HEAD mismatch")
     need(git(repo,"rev-parse","--is-shallow-repository").strip()==b"false", "shallow history")
     need(not git(repo,"status","--porcelain","--untracked-files=all"), "dirty checkout")
-    data=archive(a.archive,a.digest)
+    data=archive(a.digest)
     verify_manifest(data)
     expected=dict(source=a.source,controller=a.controller,run=a.run,attempt=a.attempt)
-    if a.target:
-        t=parse_json(a.target.read_bytes())
+    if a.use_target:
+        target=Path("target.json")
+        info=target.lstat()
+        need(stat.S_ISREG(info.st_mode) and 0<info.st_size<=4096, "invalid target receipt file")
+        t=parse_json(target.read_bytes())
         need(t["head"]==a.source and re.fullmatch(r"[a-f0-9]{40}",t["base"]), "invalid target receipt")
         if t["pr"]:
             expected.update(pr=t["pr"],base=t["base"],branch=t["branch"])
@@ -159,15 +175,17 @@ def validate(a):
         measured[lang]=dict(zip(keys,totals))
         got=inventory[lang]
         need(got=={**measured[lang],"mapped":sorted(all_sources[lang]),"unmapped":[]} and totals[0]>0 and totals[2]>0, "reported inventory disagrees with measured rows")
-    if a.output:
-        a.output.mkdir(mode=0o700,exist_ok=False)
-        for name in ("coverage.xml","lcov.info"):
-            (a.output/name).write_bytes(data[name])
+    if a.emit:
+        output=Path("admitted-coverage")
+        output.mkdir(mode=0o700,exist_ok=False)
+        (output/"coverage.xml").write_bytes(data["coverage.xml"])
+        (output/"lcov.info").write_bytes(data["lcov.info"])
     print(json.dumps({"source":a.source,"tree":inventory["tree"],**measured},sort_keys=True))
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    for name in ("repo","archive","output","target"):
-        p.add_argument("--"+name,type=Path,required=name in ("repo","archive"))
+    p.add_argument("--repo",type=Path,required=True)
+    p.add_argument("--use-target",action="store_true")
+    p.add_argument("--emit",action="store_true")
     for name in ("digest","source","controller","run","attempt"):
         p.add_argument("--"+name,required=True)
     try:
