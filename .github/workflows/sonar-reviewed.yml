@@ -1,0 +1,156 @@
+# Inert by default. This workflow is review-only until separately authorized.
+name: Reviewed SonarCloud scan
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact main or separately approved same-repository PR head SHA
+        required: true
+        type: string
+      expected_base:
+        description: Exact current protected main SHA
+        required: true
+        type: string
+      pr_number:
+        description: Zero for main, otherwise open ready same-repository PR to main
+        required: true
+        default: '0'
+        type: string
+      pilot_run:
+        description: Approved credential-free producer run ID
+        required: true
+        type: string
+      pilot_artifact:
+        description: Approved producer artifact ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: sonar-reviewed-project
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: >-
+      github.repository == 'adarshnegii/night-shift-crash-paradox' &&
+      github.ref == 'refs/heads/main' &&
+      github.ref_protected &&
+      vars.CP_SONAR_CUTOVER == 'enabled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    environment: sonar-reviewed
+    env:
+      EXPECTED_HEAD: ${{ inputs.expected_head }}
+      EXPECTED_BASE: ${{ inputs.expected_base }}
+      PR_NUMBER: ${{ inputs.pr_number }}
+      PILOT_RUN: ${{ inputs.pilot_run }}
+      PILOT_ARTIFACT: ${{ inputs.pilot_artifact }}
+      REVIEWED_ANALYZER_SHA: ${{ vars.CP_REVIEWED_ANALYZER_SHA }}
+      APPROVED_PILOT_SHA: ${{ vars.CP_APPROVED_PILOT_SHA }}
+      SOURCE_DIR: ${{ github.workspace }}/source
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - name: Resolve exact approved target before source checkout
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash control/.github/sonar/refresh-target.sh > "$RUNNER_TEMP/sonar-target.json"
+          printf 'head=%s\nbranch=%s\n' "$(jq -er .head "$RUNNER_TEMP/sonar-target.json")" "$(jq -er .branch "$RUNNER_TEMP/sonar-target.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ steps.target.outputs.head }}
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify artifact identity and admit inert coverage data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash control/.github/sonar/admit.sh
+      - name: Recheck freshness and CI analysis mode before scanner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash control/.github/sonar/check-tree.sh
+          # Do not expose a credential until the exact tree and enabled analysis tools are reviewed.
+          test "$REVIEWED_ANALYZER_SHA" = "$EXPECTED_HEAD"
+          bash control/.github/sonar/refresh-target.sh | diff - "$RUNNER_TEMP/sonar-target.json"
+          curl -fsS --max-time 12 'https://sonarcloud.io/api/settings/values?component=adarshnegii_night-shift-crash-paradox&keys=sonar.autoscan.enabled' |
+            jq -e '.settings|length==1 and .[0].key=="sonar.autoscan.enabled" and .[0].value=="false"'
+          if [[ $PR_NUMBER != 0 ]]; then
+            curl -fsS --max-time 12 'https://sonarcloud.io/api/project_analyses/search?project=adarshnegii_night-shift-crash-paradox&ps=1' |
+              jq -e --arg base "$EXPECTED_BASE" '.analyses|length==1 and .[0].revision==$base'
+          fi
+      - name: Main scan
+        if: inputs.pr_number == '0'
+        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          projectBaseDir: source
+          scannerVersion: '8.1.0.6389'
+          skipSignatureVerification: 'false'
+          args: >-
+            -Dsonar.organization=adarshnegii
+            -Dsonar.projectKey=adarshnegii_night-shift-crash-paradox
+            -Dsonar.buildString=${{ steps.target.outputs.head }}
+            -Dsonar.sources=.
+            -Dsonar.tests=.
+            -Dsonar.test.inclusions=**/test_*.py,**/*.test.mjs,**/*.test.js,**/*.test.cjs
+            -Dsonar.python.coverage.reportPaths=${{ runner.temp }}/sonar-admission/admitted-coverage/coverage.xml
+            -Dsonar.javascript.lcov.reportPaths=${{ runner.temp }}/sonar-admission/admitted-coverage/lcov.info
+            -Dsonar.scanner.metadataFilePath=${{ runner.temp }}/cp-sonar-report-task.txt
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
+      - name: Reviewed same-repository pull request scan
+        if: inputs.pr_number != '0'
+        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          projectBaseDir: source
+          scannerVersion: '8.1.0.6389'
+          skipSignatureVerification: 'false'
+          args: >-
+            -Dsonar.organization=adarshnegii
+            -Dsonar.projectKey=adarshnegii_night-shift-crash-paradox
+            -Dsonar.buildString=${{ steps.target.outputs.head }}
+            -Dsonar.pullrequest.key=${{ inputs.pr_number }}
+            -Dsonar.pullrequest.branch=${{ steps.target.outputs.branch }}
+            -Dsonar.pullrequest.base=main
+            -Dsonar.sources=.
+            -Dsonar.tests=.
+            -Dsonar.test.inclusions=**/test_*.py,**/*.test.mjs,**/*.test.js,**/*.test.cjs
+            -Dsonar.python.coverage.reportPaths=${{ runner.temp }}/sonar-admission/admitted-coverage/coverage.xml
+            -Dsonar.javascript.lcov.reportPaths=${{ runner.temp }}/sonar-admission/admitted-coverage/lcov.info
+            -Dsonar.scanner.metadataFilePath=${{ runner.temp }}/cp-sonar-report-task.txt
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
+      - name: Preserve analysis receipt and check targets have not moved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          id=$(sed -n 's/^ceTaskId=//p' "$RUNNER_TEMP/cp-sonar-report-task.txt")
+          [[ "$id" =~ ^[a-zA-Z0-9_-]{8,64}$ ]]
+          printf 'Sonar CE task ID: %s\n' "$id"
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_HEAD"
+          bash control/.github/sonar/refresh-target.sh | diff - "$RUNNER_TEMP/sonar-target.json"
+          printf 'Checked source head: %s\n' "$EXPECTED_HEAD"
+          echo 'HOLD for independent review of import, analysis identity and the fresh trusted app check. No merge authority.'
