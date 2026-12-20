@@ -85,7 +85,9 @@ def ingest(c, delivery, event, payload, now=time.time):
         c.rollback(); raise
 
 def pinned_read(pr,head):
-    raw=Path(__file__).resolve().with_name("sponsor_gate.py").read_bytes()
+    # Pin the evaluator itself, not the reconciler's compatibility entry point.
+    evaluator = Path(__file__).resolve().parent.parent / "strict-local-gate" / "sponsor_gate.py"
+    raw=evaluator.read_bytes()
     need(hashlib.sha256(raw).hexdigest()==GATE,"pinned sponsor evaluator changed")
     ns={"__name__":"pinned_sponsor"}
     exec(compile(raw,"<reviewed evaluator>","exec"),ns)
