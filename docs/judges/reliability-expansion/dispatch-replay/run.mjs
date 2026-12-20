@@ -15,10 +15,14 @@ if(localDispatch&&(live||extra||opts.includes('--offline-ambiguous-control')||bi
 const H=b=>createHash('sha256').update(b).digest('hex');
 const f=n=>join(run,n), j=n=>JSON.parse(fs.readFileSync(f(n),'utf8'));
 const has=n=>fs.existsSync(f(n));
-const baseline=fs.readFileSync(join(root,'fixture.py'));
+const repository=resolve(root,'../../../..');
+const baseline=fs.readFileSync(join(repository,'fixture.py'));
 const sha=H(baseline);
 if(sha!=='a6c06e51831563ddfcd88ea78ee2e5aba80435af0911b0342af9f15a563243a1')throw Error('Unexpected fixture');
-const plan=H(JSON.stringify({sha,binary,live,extra,...(localDispatch?{localDispatch:true}:{}),code:['run.mjs','database.py',...fs.readdirSync(join(root,'bench')).sort().map(n=>'bench/'+n)].map(n=>[n,H(fs.readFileSync(join(root,n)))])}));
+const helperSha=H(fs.readFileSync(join(repository,'database.py')));
+const code=['run.mjs',...fs.readdirSync(join(root,'bench')).sort().map(n=>'bench/'+n)]
+ .map(n=>[n,H(fs.readFileSync(join(root,n)))]);
+const plan=H(JSON.stringify({sha,helperSha,binary,live,extra,...(localDispatch?{localDispatch:true}:{}),code}));
 function sync(dir){const fd=fs.openSync(dir,'r');try{fs.fsyncSync(fd)}finally{fs.closeSync(fd)}}
 function save(n,v) {const p=f(n), t=p+'.'+process.pid+'.new';fs.writeFileSync(t,Buffer.isBuffer(v)?v:JSON.stringify(v)+'\n',{flag:'wx',flush:true});fs.renameSync(t,p);sync(run);}
 function log(step){fs.appendFileSync(f('events.jsonl'),JSON.stringify({step,at:new Date().toISOString()})+'\n',{flush:true})}
