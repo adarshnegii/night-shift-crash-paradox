@@ -2,21 +2,124 @@
 """Offline data verifier. Optional exact public Git checkout cross-checks."""
 import argparse, datetime, hashlib, json, re, subprocess
 import xml.etree.ElementTree as ET
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN, localcontext
 from pathlib import Path
+
 BASE=Path(__file__).resolve().parent
+
+
 def need(valid, why):
     if not valid:
         raise SystemExit(f'HOLD: {why}')
+
+
 def hashed(blob): return hashlib.sha256(blob).hexdigest()
-def read(name): return json.loads((BASE/name).read_text())
-def git(repo,*args): return subprocess.check_output(['git','-C',str(repo),*args])
 def sha(path): return hashed(path.read_bytes())
+
+
+def reject_constant(token):
+    raise ValueError(f'non-finite JSON number: {token}')
+
+
+def unique_fields(pairs):
+    fields = dict(pairs)
+    need(len(fields) == len(pairs), 'duplicate JSON field')
+    return fields
+
+
+def read_json(path):
+    try:
+        return json.loads(path.read_text(encoding='utf-8'), parse_float=Decimal,
+                          parse_constant=reject_constant, object_pairs_hook=unique_fields)
+    except (OSError, ValueError, InvalidOperation) as exc:
+        raise SystemExit(f'HOLD: {path.name}: {exc}') from exc
+
+
+def read(name): return read_json(BASE/name)
+
+
+def displayed_seconds(ns):
+    need(isinstance(ns, str) and re.fullmatch(r'[0-9]+', ns), 'original observedAwakeNs')
+    # Only the archived nanosecond measurement is rounded, never a JSON claim.
+    return Decimal(ns + 'e-9').quantize(Decimal('0.001'), rounding=ROUND_HALF_EVEN)
+
+
 def utc(value):
-    out=datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
+    # Parse the fraction separately: fromisoformat truncates after six places.
+    need(isinstance(value, str), 'UTC evidence timestamp')
+    stamp = re.fullmatch(r'(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2})(?:[.,](\d+))?(Z|[+-]\d{2}:?\d{2})',
+                         value, re.ASCII)
+    need(stamp is not None, 'UTC evidence timestamp')
+    try:
+        out = datetime.datetime.fromisoformat(stamp[1] + stamp[3].replace('Z', '+00:00'))
+    except ValueError as exc:
+        raise SystemExit('HOLD: UTC evidence timestamp') from exc
     need(out.utcoffset()==datetime.timedelta(0),'UTC evidence timestamp')
-    return out
+    whole = (out.replace(tzinfo=None) - datetime.datetime.min) // datetime.timedelta(seconds=1)
+    return Decimal(f"{whole}.{stamp[2] or '0'}")
+
+
+def span_seconds(start, stop):
+    # At most 12 whole-second digits since year 1, plus every fractional digit.
+    with localcontext() as ctx:
+        ctx.prec = 12 - min(start.as_tuple().exponent, stop.as_tuple().exponent)
+        return stop - start
+
+
+# No inherited repository selection, user configuration, replacements or transports.
+# Pin .git to the validated cwd so Git cannot discover an enclosing repository.
+GIT_ENV = {
+    'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'GIT_DIR': '.git', 'GIT_WORK_TREE': '.',
+    'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null',
+    'GIT_NO_REPLACE_OBJECTS': '1', 'GIT_OPTIONAL_LOCKS': '0',
+    'GIT_TERMINAL_PROMPT': '0', 'GIT_NO_LAZY_FETCH': '1', 'GIT_ALLOW_PROTOCOL': '',
+}
+
+
+def checkout_root(repo):
+    root = repo.resolve(strict=True)
+    marker = root / '.git'
+    need(root.is_dir() and not marker.is_symlink() and (marker.is_dir() or marker.is_file()),
+         'expected an existing Git checkout root')
+    return root
+
+
+def checkout_file(root, name):
+    need(isinstance(name, str) and '\\' not in name and '\x00' not in name, 'invalid checkout filename')
+    relative = Path(name)
+    need(relative.parts and not relative.anchor and '..' not in relative.parts and '.git' not in relative.parts,
+         'unsafe checkout path')
+    path = root
+    for part in relative.parts:
+        path = path / part
+        need(not path.is_symlink(), 'symlink in checkout artifact path')
+    need(path.is_file(), f'missing checkout artifact: {name}')
+    return path
+
+
+def object_id(output):
+    need(re.fullmatch(rb'[0-9a-f]{40}\n', output) is not None, 'expected one full Git SHA')
+    return output[:-1].decode('ascii')
+
+
+def checkout_head(root):
+    result = subprocess.run(
+        ['/usr/bin/git', 'rev-parse', '--verify', 'HEAD'], cwd=root, env=GIT_ENV,
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, shell=False, check=True, timeout=10)
+    return object_id(result.stdout)
+
+
+def checkout_tree(root):
+    result = subprocess.run(
+        ['/usr/bin/git', 'rev-parse', '--verify', 'HEAD^{tree}'], cwd=root, env=GIT_ENV,
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, shell=False, check=True, timeout=10)
+    return object_id(result.stdout)
+
+
 def github_check(series_row):
     return 'https://github.com/adarshnegii/night-shift-crash-paradox/runs/'+str(series_row['check'])
+
+
 p=argparse.ArgumentParser()
 p.add_argument('--original',type=Path,help='signed-out exact original evidence checkout')
 p.add_argument('--pr7',type=Path,help='signed-out exact PR #7 checkout')
@@ -34,12 +137,12 @@ for name,digest in entries.items():
 b,g,q,r,c=(read(x) for x in ('baseline.json','build-and-delegation.json','qualifying-run.json','omega-restart.json','sonar-progression.json'))
 end=c['series'][-1]; o=c['final_read_only_observation']; receipt=r['event']
 need(q['jobs']==q['receipts']==23458 and q['cases']==4265 and q['guard_samples']==4300 and q['quarter_hours']==24 and
-     q['duration_seconds']==21600.689 and q['revision']=='d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1' and
+     q['duration_seconds']==Decimal('21600.689') and q['revision']=='d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1' and
      q['evidence_revision']=='7efbe8692ec8aac4361d69670d903eed357f40a0','original ledger summary')
 need(g['source_revision']==end['revision']==o['sourceSha']==b['draft']==r['native_observations']['head'],'same exact candidate')
 need(g['public_tree']==b['draft_tree']==r['native_observations']['tree'],'same exact tree')
 need(o['trustedCheck']['id']==end['check']==156131294166 and o['trustedCheck']['head_sha']==b['draft'] and o['trustedCheck']['app']==b['check_app']==12526 and o['trustedCheck']['conclusion']=='success','exact successful GitHub check')
-need(c['series'][0]['duplication_percent']==55.4 and end['duplication_percent']==1.3 and end['security_rating']=='A' and c['series'][0]['security_rating']=='D','recorded measurements')
+need(c['series'][0]['duplication_percent']==Decimal('55.4') and end['duplication_percent']==Decimal('1.3') and end['security_rating']=='A' and c['series'][0]['security_rating']=='D','recorded measurements')
 condition_values={'new_reliability_rating':'1','new_security_rating':'1','new_maintainability_rating':'1',
                   'new_duplicated_lines_density':'1.3','new_security_hotspots_reviewed':'100.0'}
 need(len(o['conditions'])==5 and all(x['status']=='OK' for x in o['conditions']) and not o['ignoredConditions'] and
@@ -59,11 +162,13 @@ need([x['name'] for x in stages]==['inventory','pressure','interrupt','native','
      report['episode']=='controlled private preparation rehearsal' and report['decision']==receipt['finalDecision'] and
      report['actualModelRequests']==receipt['actualModelRequests']==0 and report['mergeAuthority'] is False and
      report['coordinatorAdoptedIndependentResult'] is True,'rehearsal stage and authority separation')
-need(0<receipt['elapsedSeconds']<=2700 and receipt['actualSignal']=='SIGKILL' and receipt['activeStage']=='native' and
+elapsed=receipt['elapsedSeconds']
+need(isinstance(elapsed,(int,Decimal)) and not isinstance(elapsed,bool) and 0<elapsed<=2700 and
+     receipt['actualSignal']=='SIGKILL' and receipt['activeStage']=='native' and
      receipt['independentChildSurvivedOrReturned'] is True,'bounded rehearsal duration and actual native interruption')
 tick=[utc(value) for value in (receipt['coordinatorSignalUtc'],receipt['coordinatorReapedUtc'],receipt['resumedUtc'],
        receipt['stageCompletedUtc'],stages[-1]['observedAt'],receipt['verifiedUtc'])]
-need(tick==sorted(tick) and (tick[-1]-tick[0]).total_seconds()<=receipt['elapsedSeconds'],'rehearsal timestamp chronology')
+need(tick==sorted(tick) and span_seconds(tick[0],tick[-1])<=elapsed,'rehearsal timestamp chronology')
 need(stages[-2]['mode']=='adopted-existing-independent-receipt' and stages[-2]['head']==receipt['stageOutcome']['head']==b['draft'] and
      stages[-2]['tree']==receipt['stageOutcome']['tree']==b['draft_tree'] and stages[-2]['suites']==receipt['stageOutcome']['suites'],
      'adopted terminal native result identity')
@@ -106,19 +211,25 @@ need(public['corrected']=={'verified':True,'previousFailureReachedNextAttempt':T
      'keyless replay recorded both positive and no-success negative controls')
 need(public['recovery']=={'kill':'SIGKILL','savedFrontier':['verify'],'resumeStatus':'succeeded','effectsBefore':['investigate'],
      'effectsAfter':['investigate','verify'],'sameEvidenceId':True},'standalone keyless replay recovery identity')
-if a.original:
-    need(git(a.original,'rev-parse','HEAD').decode().strip()==q['evidence_revision'],'original evidence checkout differs')
-    for file,digest in q['sha256'].items(): need(sha(a.original/file)==digest,f'original checkout {file}')
-    orig=json.loads((a.original/'runs/2026-12-18/entry.json').read_bytes())
-    need(orig['candidate_sha']==q['revision'] and orig['candidate_source_sha256']==public['candidateSha256'] and orig['case_count']==q['cases'] and orig['guard_count']==q['guard_samples'] and
-         len(orig['buckets'])==q['quarter_hours'] and orig['counts']['logical_jobs']==q['jobs'] and orig['counts']['receipts']==q['receipts'] and
-         round(int(orig['measurement']['observedAwakeNs'])/1e9,3)==q['duration_seconds'] and orig['provider_calls_during_entry']==0,
-         'original checkout ledger totals differ from summary')
-if a.pr7:
-    need(git(a.pr7,'rev-parse','HEAD').decode().strip()==b['draft'],'PR #7 checkout differs')
-    need(git(a.pr7,'rev-parse','HEAD^{tree}').decode().strip()==b['draft_tree'],'PR #7 checkout tree differs')
-    file=g['tirion']['candidate_source_path']
-    need(sha(a.pr7/file)==g['tirion']['candidate_source_sha256'],'working source differs from Tirion custody')
+try:
+    if a.original:
+        original = checkout_root(a.original)
+        need(checkout_head(original)==q['evidence_revision'],'original evidence checkout differs')
+        need(isinstance(q['sha256'],dict) and q['sha256'],'original checkout artifact inventory')
+        for file,digest in q['sha256'].items():
+            need(sha(checkout_file(original,file))==digest,f'original checkout {file}')
+        orig=read_json(checkout_file(original,'runs/2026-12-18/entry.json'))
+        need(orig['candidate_sha']==q['revision'] and orig['candidate_source_sha256']==public['candidateSha256'] and orig['case_count']==q['cases'] and orig['guard_count']==q['guard_samples'] and
+             len(orig['buckets'])==q['quarter_hours'] and orig['counts']['logical_jobs']==q['jobs'] and orig['counts']['receipts']==q['receipts'] and
+             displayed_seconds(orig['measurement']['observedAwakeNs'])==q['duration_seconds'] and orig['provider_calls_during_entry']==0,
+             'original checkout ledger totals differ from summary')
+    if a.pr7:
+        pr7 = checkout_root(a.pr7)
+        need(checkout_head(pr7)==b['draft'],'PR #7 checkout differs')
+        need(checkout_tree(pr7)==b['draft_tree'],'PR #7 checkout tree differs')
+        file=g['tirion']['candidate_source_path']
+        need(sha(checkout_file(pr7,file))==g['tirion']['candidate_source_sha256'],'working source differs from Tirion custody')
+except (OSError, RuntimeError, ValueError, TypeError, KeyError, InvalidOperation, subprocess.SubprocessError) as exc:
+    raise SystemExit(f'HOLD: checkout verification failed: {exc}') from exc
 print(f'PASS: {len(entries)} files and semantic checks; original checkout={"matched" if a.original else "not requested"}; PR #7 checkout={"matched" if a.pr7 else "not requested"}.')
 print('These checks validate consistency and optional public source bytes, not provider signatures, fresh Sonar observations, or claim authority to merge.')
-
