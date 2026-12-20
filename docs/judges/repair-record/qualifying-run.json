@@ -1,0 +1,18 @@
+{
+  "cases": 4265,
+  "duration_seconds": 21600.689,
+  "evidence_revision": "7efbe8692ec8aac4361d69670d903eed357f40a0",
+  "guard_samples": 4300,
+  "jobs": 23458,
+  "manifest_url": "https://github.com/adarshnegii/night-shift-crash-paradox/blob/7efbe8692ec8aac4361d69670d903eed357f40a0/EVIDENCE-SHA256SUMS",
+  "quarter_hours": 24,
+  "receipts": 23458,
+  "revision": "d4d2b6c76d1d05893df0375686a74ccb2b8f8ba1",
+  "scope": "Original unattended run; not PR #7 or later recovery drills",
+  "sha256": {
+    "runs/2026-12-18/cases.csv": "e5d0d15719b615d13f9a11cdb327126175526be6bb5f45237c1810d266cc31d7",
+    "runs/2026-12-18/entry.json": "daa0d9e5e717c1dc1ec131d317f1f234c8a444fed29327efc58c5932ffac6121",
+    "runs/2026-12-18/guards.csv": "1cfc4a75242832c8727b4c56eafe4e0def770844aa3c7d4e83ef1849bd518cbc",
+    "runs/2026-12-18/verify.py": "6fd47aaa82928c7a70facccccb8598c658fd8f49ad28ee4051d46c98a5082c11"
+  }
+}

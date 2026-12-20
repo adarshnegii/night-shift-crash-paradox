@@ -1,0 +1,36 @@
+{
+  "changed_paths": [
+    "docs/judges/reliability-expansion/MANIFEST.sha256",
+    "docs/judges/reliability-expansion/integration-event-reconciler/SHA256SUMS",
+    "docs/judges/reliability-expansion/integration-event-reconciler/reconcile.py"
+  ],
+  "custody": {
+    "method": "Independently matched one edited source digest to the clean public tree; regenerated evidence manifests and omitted failed private history. Private native adapter observations are summarized, not a vendor signature. Public check and patch bytes are independently inspectable."
+  },
+  "omega": {
+    "dispatch_decision": "HOLD",
+    "merge_authority": false,
+    "reason": "Build return requires independent custody, behavior, and exact quality verification",
+    "settled_utc": "2026-12-20T07:59:26.385Z"
+  },
+  "public_diff": "https://github.com/adarshnegii/night-shift-crash-paradox/commit/38779db500b03f9f1b0ff6b8b32ba73db147e503",
+  "public_predecessor": "fd261e3915c8f4f5847812deb5e3cdea6a5b4a78",
+  "public_tree": "0f9c4e53c35caf5acb943d8906e50e3bc2491f38",
+  "purpose": "Later PR #7 targeted journal-initialization correction, not part of the qualifying run",
+  "source_revision": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+  "tirion": {
+    "candidate_source_path": "docs/judges/reliability-expansion/integration-event-reconciler/reconcile.py",
+    "candidate_source_sha256": "3ca1feead1bc2e5bcc5b9c60215a2f2e46336aba20a549212c46a0a8113b00f3",
+    "completion": "completed",
+    "effective_model": "gpt-6.3-astra",
+    "end_utc": "2026-12-20T07:59:26.309258+00:00",
+    "independently_observed_source_edits": 1,
+    "mode": "build",
+    "model_steps_reported": 3,
+    "requested_model": "gpt-6.3-astra",
+    "requested_reasoning": "xhigh",
+    "sandbox_degraded": false,
+    "start_utc": "2026-12-20T07:55:42.014543+00:00",
+    "tool_calls_reported": 2
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "coberturaSourceFiles": [
+    "docs/judges/reliability-expansion/integration-event-reconciler/reconcile.py",
+    "docs/judges/reliability-expansion/strict-local-gate/enforce.py"
+  ],
+  "coverageLimitations": [
+    "Python child CLI and hook code are not instrumented.",
+    "Local file-specific percentages are not Sonar new-code or repository-wide coverage.",
+    "No CI scan/import or project setting change occurred."
+  ],
+  "frozenGitHead": "38779db500b03f9f1b0ff6b8b32ba73db147e503",
+  "lcovSourceFiles": [
+    "sonar-gate.mjs"
+  ],
+  "mappedCoverageFiles": 3,
+  "mockedUnitTestCount": 12,
+  "nodeCoverage": {
+    "BRF": 53,
+    "BRH": 37,
+    "LF": 176,
+    "LH": 148
+  },
+  "pythonInProcessCoverage": {
+    "coveredBranches": 42,
+    "coveredStatements": 218,
+    "executableStatements": 317,
+    "reportableBranches": 62,
+    "testCount": 14
+  },
+  "reports": {
+    "coverage.json": "7391b59f7bec3a9636e587aa1ea609b0377551520ec6f5d4b73d49cf046a4923",
+    "coverage.xml": "ea4e3a73e04bc3fd06cec6cd186291d63c8131afe3cb8731729466802b85ce77",
+    "root-verification.log": "0cf7b79ded5555081f0b185b1d97b86dcb17eba454c66b22baa078b56fe2bd6e",
+    "sonar-unit.lcov": "e0aa1c63e31129a54a34359c9c022a14fe47101977bdd98effaa5c7cefe3d97f",
+    "summary.json": "2048b4c4417263923e215e3a2ed68e134452d09f22897911cb772b1bc53224d6"
+  },
+  "rootPythonTestCount": 5,
+  "sonarCoverageMetricAvailable": false,
+  "sonarImported": false
+}

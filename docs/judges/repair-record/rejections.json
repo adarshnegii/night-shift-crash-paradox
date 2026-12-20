@@ -1,0 +1,31 @@
+{
+  "decision": "Reject the intermediate proposal: an ordinary 4096-byte WAL database with no application schema failed to initialize its journal. The HOLD exit alone did not distinguish it; persisted schema and generation did. Verify final exact-head ordinary behavior using the private acceptance record and the public policy tests.",
+  "later_engineering_only": true,
+  "optional_cleanup": {
+    "review": "Static scope and correctness rejection, never executed or published",
+    "why": "A separate optional edit removed the target assignment while refresh still used it; the green draft was left unchanged."
+  },
+  "ordinary_startup_regression": {
+    "public_predecessor": {
+      "decision": "HOLD",
+      "exit": 2,
+      "generation": 1,
+      "prepared_ordinary_wal_empty_schema": true,
+      "reason": null,
+      "start_bytes": 4096,
+      "tables": [
+        "deliveries",
+        "generations"
+      ]
+    },
+    "rejected_candidate": {
+      "decision": "HOLD",
+      "exit": 2,
+      "generation": null,
+      "prepared_ordinary_wal_empty_schema": true,
+      "reason": "ValueError",
+      "start_bytes": 4096,
+      "tables": []
+    }
+  }
+}
