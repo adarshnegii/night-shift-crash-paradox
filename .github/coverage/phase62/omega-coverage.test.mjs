@@ -5,7 +5,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 const repo = process.cwd();
-const sha = "adf225eda5e2f9700b3704b165f259732c6875fb";
+const sha = process.env.CP_TEST_SHA;
+assert.match(sha, /^[a-f0-9]{40}$/);
 const env = { PATH: process.env.PATH, HOME: process.env.HOME, LANG: "C.UTF-8", NODE_V8_COVERAGE: process.env.NODE_V8_COVERAGE || "" };
 test("clean exact revision replays, then holds without Sonar credentials", () => {
   const scratch = mkdtempSync(join(tmpdir(), "review-"));

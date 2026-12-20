@@ -8,6 +8,7 @@ original=${3:?original evidence checkout required}
 pr7=${4:?original PR7 checkout required}
 test "$(git rev-parse HEAD)" = "$expected"
 test -z "$(git status --porcelain --untracked-files=all)"
+export CP_TEST_SHA="$expected"
 runner=$(dirname "$(realpath "$0")")
 mkdir -m 700 "$out"
 tmp=$(mktemp -d)
@@ -47,6 +48,10 @@ jq -e '.decision=="UNSUPPORTED" and (.workerExecuted|not) and .providerRequests=
 COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run "$dispatch/rehearse_dispatch.py" "$tmp/dispatch" > "$out/dispatch.json"
 jq -e '.coordinatorSignal=="SIGKILL" and .localTestReservations==1 and .realRepairReservationsConsumed==0 and .realModelCalls==0 and .reviewDecision=="HOLD" and ([.resumeDecisions[].decision]|all(.=="HOLD"))' "$out/dispatch.json"
 COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run "$runner/test_components.py" -v
+if [[ -f .github/sonar/test_target.py ]]; then
+  COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run -m unittest discover -s .github/sonar -p test_target.py -v
+fi
+COVERAGE_RCFILE="$tmp/parent.ini" python -m coverage run "$runner/test_validator_admission.py" -v
 python -m coverage combine "$tmp"
 python -m coverage xml -o "$out/coverage.xml"
 includes=()

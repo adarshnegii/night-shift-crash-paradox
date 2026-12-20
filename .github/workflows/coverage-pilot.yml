@@ -1,15 +1,16 @@
-name: Expanded Coverage Pilot (no Sonar credentials)
+name: Draft scanner coverage rehearsal (no Sonar credentials)
 on:
   push:
     branches: [pilot/coverage-only-20261220]
 permissions:
   contents: read
+  actions: read
 jobs:
   measure:
     runs-on: ubuntu-22.04
     timeout-minutes: 8
     env:
-      TARGET: adf225eda5e2f9700b3704b165f259732c6875fb
+      TARGET: 0f7206ec79f55bf6622bed22cde35276a7528955
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -31,6 +32,20 @@ jobs:
           ref: 38779db500b03f9f1b0ff6b8b32ba73db147e503
           path: pr7
           persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: adf225eda5e2f9700b3704b165f259732c6875fb
+          path: validator-fixture-source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download the exact earlier hosted archive as test data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 25 gh api repos/adarshnegii/night-shift-crash-paradox/actions/artifacts/17362763716/zip > "$RUNNER_TEMP/validator-fixture.zip"
+          printf '%s  %s\n' e3613569897d6af2ea16632ad938a6703665605f386eadb3ff621dcabd5d581c "$RUNNER_TEMP/validator-fixture.zip" | sha256sum -c -
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.14.10'
@@ -71,7 +86,7 @@ jobs:
           set -euo pipefail
           w=$(mktemp -d /tmp/cp-pilot-home.XXXXXXXX)
           trap 'rmdir "$w" 2>/dev/null || true' EXIT
-          test "$(git rev-parse HEAD^{tree})" = 100210398bff2dcd47955fc994b12e6f9abe3fc7
+          test "$(git rev-parse HEAD^{tree})" = 9b462690b8268503c089d72d1c26e78f2513dc7b
           test "$(git -C ../original rev-parse HEAD)" = 7efbe8692ec8aac4361d69670d903eed357f40a0
           test "$(git -C ../pr7 rev-parse HEAD)" = 38779db500b03f9f1b0ff6b8b32ba73db147e503
           (cd ../original && sha256sum -c EVIDENCE-SHA256SUMS)
@@ -80,7 +95,7 @@ jobs:
           env -i HOME="$w" PATH="$path" LANG=C.UTF-8 python -IB "$probe" | tee "$RUNNER_TEMP/isolation-result.json"
           jq -e '.ok == true and .network_namespace_distinct == true' "$RUNNER_TEMP/isolation-result.json"
           reports="$RUNNER_TEMP/reports"
-          env -i HOME="$w" PATH="$path" LANG=C.UTF-8 bash ../controller/.github/coverage/phase62/measure.sh "$reports" "$TARGET" "$(realpath ../original)" "$(realpath ../pr7)"
+          env -i HOME="$w" PATH="$path" LANG=C.UTF-8 CP_VALIDATOR_FIXTURE="$(realpath ../validator-fixture-source)" CP_VALIDATOR_ARCHIVE="$RUNNER_TEMP/validator-fixture.zip" bash ../controller/.github/coverage/phase62/measure.sh "$reports" "$TARGET" "$(realpath ../original)" "$(realpath ../pr7)"
           env -i HOME="$w" PATH="$path" LANG=C.UTF-8 python -I ../controller/.github/coverage/phase62/inventory.py "$reports" "$TARGET" | diff - "$reports/inventory.json"
           # Upload test-only outcomes, not environment metadata or raw transcripts.
           jq '{decision,workerExecuted,cases:(.result.completed|length),providerRequests}' "$reports/adoption.json" > "$reports/adoption-summary.json"
@@ -95,7 +110,7 @@ jobs:
           (cd "$reports" && sha256sum *.xml *.info *.json *.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: expanded-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          name: draft9-validator-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/reports
           if-no-files-found: error
           retention-days: 7
