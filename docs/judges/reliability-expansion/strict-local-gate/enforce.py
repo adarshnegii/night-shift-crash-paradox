@@ -4,7 +4,9 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -15,6 +17,7 @@ SHA = re.compile(r"[0-9a-f]{40}")
 CTX = "Crash Paradox / explicit Sonar approval"
 REF = "refs/heads/main"
 ZERO = "0" * 40
+MAX_POLICY_BYTES = 4096
 
 class Deny(Exception):
     pass
@@ -85,9 +88,43 @@ def admit(update, policy, read=evaluate_sponsor, fast_forward=git_ff, clock=time
          and 0 <= monotonic() - start <= 30, "observation is not fresh")
     return head, observation["check_id"]
 
+def policy_bytes(path):
+    # Git starts receive hooks in $GIT_DIR, not necessarily beside this module.
+    # The CLI confirms the location; it never supplies a path to open.
+    target = Path("hooks/target.json")
+    must(Path(path) in (target, Path.cwd() / target), "unexpected administrator policy location")
+    git_dir = subprocess.run(["git", "--no-replace-objects", "rev-parse", "--absolute-git-dir"],
+                             stdin=subprocess.DEVNULL, capture_output=True, timeout=8, check=True).stdout
+    must(git_dir == os.getcwdb() + b"\n", "not in the receiver Git directory")
+
+    def check_owner(info):
+        must(info.st_uid in (0, os.geteuid()) and not info.st_mode & (stat.S_IWGRP | stat.S_IWOTH),
+             "unsafe administrator policy ownership or permissions")
+
+    check_owner(os.stat("."))
+    hooks = os.open("hooks", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        check_owner(os.fstat(hooks))
+        fd = os.open("target.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_NOCTTY,
+                     dir_fd=hooks)
+        try:
+            info = os.fstat(fd)
+            check_owner(info)
+            must(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                 and 0 < info.st_size <= MAX_POLICY_BYTES, "invalid administrator policy file")
+            raw = os.read(fd, MAX_POLICY_BYTES + 1)
+            after = os.fstat(fd)
+            must(len(raw) == info.st_size == after.st_size and info.st_ctime_ns == after.st_ctime_ns,
+                 "administrator policy changed during read")
+            return raw
+        finally:
+            os.close(fd)
+    finally:
+        os.close(hooks)
+
 def perform(args, data, **kwargs):
     try:
-        policy = json.loads(Path(args.policy).read_bytes(), object_pairs_hook=unique)
+        policy = json.loads(policy_bytes(args.policy), object_pairs_hook=unique)
         head, check = admit(data, policy, **kwargs)
         print(f"ALLOW LOCAL FF ONLY: {head}, Sonar check {check}", file=sys.stderr)
         return 0

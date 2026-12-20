@@ -4,7 +4,7 @@ import hashlib
 import sys
 from pathlib import Path
 
-_POLICY_SHA256 = "3969e1cfc9a46690b14d53f82c7727f8f42264646ec2e6b777b395402a6d1fe8"
+_POLICY_SHA256 = "fe59fc9d0595dce2486d292f4c7b41a1d5a76be079ab20ccdc90c140e1514332"
 
 
 def _verified_policy():
